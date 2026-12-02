@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-30T16:54:42.792772+00:00",
+  "generated_at": "2026-12-02T18:50:18.499685+00:00",
   "source_directory": "https://www.pembroke-nh.com/m/directory",
   "source_select_board": "https://www.pembroke-nh.com/1342/Board-of-Selectmen",
   "source_planning_board": "https://www.pembroke-nh.com/1397/Planning-Board",
@@ -633,6 +633,13 @@
         },
         {
           "name": "Safiya Wazir",
+          "title": "Alternate",
+          "term_ends": null,
+          "email": null,
+          "photo_url": null
+        },
+        {
+          "name": "Bruce Halliday",
           "title": "Alternate",
           "term_ends": null,
           "email": null,
