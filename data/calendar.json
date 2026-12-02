@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-01T10:31:00.548259Z",
+ "generated_at": "2026-12-02T10:30:59.088713Z",
  "source": "https://www.pembroke-nh.com/calendar.aspx",
- "today": "2026-12-01",
+ "today": "2026-12-02",
  "counts": {
-  "events": 20,
-  "meetings": 11,
+  "events": 21,
+  "meetings": 12,
   "other": 9,
   "errors": 0
  },
@@ -27,6 +27,17 @@
    "title": "Supervisors of the Checklist Session",
    "eid": "545",
    "url": "https://www.pembroke-nh.com/Calendar.aspx?EID=545",
+   "is_meeting": true,
+   "last_meeting": null,
+   "last_minutes_url": null
+  },
+  {
+   "date": "2026-12-07",
+   "time": "5:30 PM",
+   "all_day": false,
+   "title": "Roads Committee Meeting",
+   "eid": "546",
+   "url": "https://www.pembroke-nh.com/Calendar.aspx?EID=546",
    "is_meeting": true,
    "last_meeting": null,
    "last_minutes_url": null
