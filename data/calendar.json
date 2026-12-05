@@ -1,25 +1,14 @@
 {
- "generated_at": "2026-12-04T10:30:59.291760Z",
+ "generated_at": "2026-12-05T10:31:14.700731Z",
  "source": "https://www.pembroke-nh.com/calendar.aspx",
- "today": "2026-12-04",
+ "today": "2026-12-05",
  "counts": {
-  "events": 20,
-  "meetings": 11,
+  "events": 19,
+  "meetings": 10,
   "other": 9,
   "errors": 0
  },
  "meetings": [
-  {
-   "date": "2026-12-04",
-   "time": "4:30 PM",
-   "all_day": false,
-   "title": "Supervisors of the Checklist Session",
-   "eid": "545",
-   "url": "https://www.pembroke-nh.com/Calendar.aspx?EID=545",
-   "is_meeting": true,
-   "last_meeting": null,
-   "last_minutes_url": null
-  },
   {
    "date": "2026-12-07",
    "time": "5:30 PM",

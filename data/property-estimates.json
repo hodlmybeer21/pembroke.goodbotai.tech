@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-04T10:30:10.569335+00:00",
+ "generated_at": "2026-12-05T10:30:25.595228+00:00",
  "method": "Median of up to four comparable recent arm's-length sales in Pembroke, each adjusted to the home's square footage using the price per square foot fitted across all qualified sales in the pool. Homes with fewer than three comparable sales get no estimate. This is an estimate, not an appraisal.",
- "pool_size": 163,
+ "pool_size": 162,
  "price_per_sqft_slope": 139.76,
  "count": 325,
- "median_spread_pct": 23.8,
+ "median_spread_pct": 23.6,
  "estimates": [
   {
    "address": "330A&B ACADEMY RD",
@@ -56,7 +56,7 @@
    "kind": "sold",
    "estimate": 700854,
    "low": 624441,
-   "high": 749448,
+   "high": 749447,
    "comps": [
     {
      "address": "611 NO PEMBROKE RD",
@@ -144,7 +144,7 @@
   {
    "address": "503 ASHLEY DR",
    "kind": "sold",
-   "estimate": 643760,
+   "estimate": 643759,
    "low": 569397,
    "high": 720143,
    "comps": [
@@ -235,7 +235,7 @@
    "address": "42 MASON AVE",
    "kind": "sold",
    "estimate": 486559,
-   "low": 475423,
+   "low": 475422,
    "high": 521629,
    "comps": [
     {
@@ -326,7 +326,7 @@
    "kind": "sold",
    "estimate": 506017,
    "low": 441572,
-   "high": 557890,
+   "high": 557889,
    "comps": [
     {
      "address": "357 PEMBROKE ST",
@@ -999,7 +999,7 @@
   {
    "address": "9 PINE ST",
    "kind": "sold",
-   "estimate": 533396,
+   "estimate": 533397,
    "low": 496426,
    "high": 623420,
    "comps": [
@@ -1316,7 +1316,7 @@
    "kind": "sold",
    "estimate": 509689,
    "low": 443885,
-   "high": 670681,
+   "high": 670682,
    "comps": [
     {
      "address": "182-184 BUCK ST",
@@ -2125,7 +2125,7 @@
    "address": "14 HIGH ST",
    "kind": "sold",
    "estimate": 480762,
-   "low": 462603,
+   "low": 462604,
    "high": 589598,
    "comps": [
     {
@@ -2169,7 +2169,7 @@
   {
    "address": "3-5 BROADWAY",
    "kind": "sold",
-   "estimate": 552225,
+   "estimate": 552224,
    "low": 498100,
    "high": 646621,
    "comps": [
@@ -2304,9 +2304,9 @@
   {
    "address": "855 CROSS COUNTRY RD",
    "kind": "sold",
-   "estimate": 706346,
+   "estimate": 706345,
    "low": 671820,
-   "high": 777722,
+   "high": 777721,
    "comps": [
     {
      "address": "316 CHURCH RD",
@@ -2396,7 +2396,7 @@
    "kind": "sold",
    "estimate": 479820,
    "low": 439329,
-   "high": 564319,
+   "high": 564318,
    "comps": [
     {
      "address": "410 EAST VIEW DR",
@@ -2441,7 +2441,7 @@
    "kind": "sold",
    "estimate": 464724,
    "low": 373286,
-   "high": 508875,
+   "high": 508876,
    "comps": [
     {
      "address": "61A&B GLASS ST",
@@ -3542,7 +3542,7 @@
    "kind": "sold",
    "estimate": 553865,
    "low": 464476,
-   "high": 593826,
+   "high": 593825,
    "comps": [
     {
      "address": "212 PEMBROKE ST",
@@ -3676,7 +3676,7 @@
    "address": "17 PROSPECT ST",
    "kind": "sold",
    "estimate": 466518,
-   "low": 438005,
+   "low": 438006,
    "high": 503202,
    "comps": [
     {
@@ -3839,7 +3839,7 @@
   {
    "address": "508 BUCK ST",
    "kind": "sold",
-   "estimate": 517605,
+   "estimate": 517604,
    "low": 499601,
    "high": 651425,
    "comps": [
@@ -3886,7 +3886,7 @@
    "kind": "sold",
    "estimate": 369991,
    "low": 359347,
-   "high": 403240,
+   "high": 403241,
    "comps": [
     {
      "address": "377 PERLEY AVE",
@@ -3976,7 +3976,7 @@
    "kind": "sold",
    "estimate": 572785,
    "low": 513418,
-   "high": 661995,
+   "high": 661994,
    "comps": [
     {
      "address": "3-5 BROADWAY",
@@ -4154,7 +4154,7 @@
   {
    "address": "536 CROSS COUNTRY RD",
    "kind": "sold",
-   "estimate": 580512,
+   "estimate": 576017,
    "low": 458868,
    "high": 742935,
    "comps": [
@@ -4165,14 +4165,6 @@
      "sqft": 1854.0,
      "beds": 3.0,
      "miles": 1.37
-    },
-    {
-     "address": "447 SIXTH RANGE RD",
-     "price": 500000.0,
-     "date": "2023-12-05",
-     "sqft": 1816.0,
-     "beds": 3.0,
-     "miles": 0.42
     },
     {
      "address": "509 ASHLEY DR",
@@ -4189,6 +4181,14 @@
      "sqft": 1740.0,
      "beds": 3.0,
      "miles": 0.96
+    },
+    {
+     "address": "412 DEERPATH LANE",
+     "price": 485000.0,
+     "date": "2026-01-14",
+     "sqft": 1773.0,
+     "beds": 3.0,
+     "miles": 1.87
     }
    ],
    "sale_date": "2025-09-22",
@@ -4561,7 +4561,7 @@
    "kind": "sold",
    "estimate": 666513,
    "low": 631988,
-   "high": 719955,
+   "high": 719954,
    "comps": [
     {
      "address": "316 CHURCH RD",
@@ -4875,7 +4875,7 @@
    "address": "86 BROADWAY",
    "kind": "sold",
    "estimate": 474969,
-   "low": 394980,
+   "low": 394981,
    "high": 554581,
    "comps": [
     {
@@ -5099,7 +5099,7 @@
   {
    "address": "439 TERRIE DR",
    "kind": "sold",
-   "estimate": 746020,
+   "estimate": 746019,
    "low": 721877,
    "high": 815210,
    "comps": [
@@ -5371,7 +5371,7 @@
    "kind": "sold",
    "estimate": 471925,
    "low": 299147,
-   "high": 510189,
+   "high": 510188,
    "comps": [
     {
      "address": "233 PEMBROKE ST",
@@ -5504,8 +5504,8 @@
   {
    "address": "330 NO PEMBROKE RD",
    "kind": "sold",
-   "estimate": 595540,
-   "low": 483229,
+   "estimate": 645587,
+   "low": 560528,
    "high": 692613,
    "comps": [
     {
@@ -5515,14 +5515,6 @@
      "sqft": 2336.0,
      "beds": 3.0,
      "miles": 0.09
-    },
-    {
-     "address": "447 SIXTH RANGE RD",
-     "price": 500000.0,
-     "date": "2023-12-05",
-     "sqft": 1816.0,
-     "beds": 3.0,
-     "miles": 1.29
     },
     {
      "address": "147 TINA DR",
@@ -5539,6 +5531,14 @@
      "sqft": 1248.0,
      "beds": 3.0,
      "miles": 1.21
+    },
+    {
+     "address": "492 WOODLAWN RIDGE RD",
+     "price": 650000.0,
+     "date": "2026-05-28",
+     "sqft": 1620.0,
+     "beds": 3.0,
+     "miles": 3.91
     }
    ],
    "sale_date": "2025-03-20",
@@ -5676,7 +5676,7 @@
   {
    "address": "44 HIGH ST",
    "kind": "sold",
-   "estimate": 341248,
+   "estimate": 341249,
    "low": 310465,
    "high": 409626,
    "comps": [
@@ -5766,7 +5766,7 @@
   {
    "address": "644 BOROUGH RD",
    "kind": "sold",
-   "estimate": 527416,
+   "estimate": 553299,
    "low": 451740,
    "high": 735807,
    "comps": [
@@ -5795,12 +5795,12 @@
      "miles": 1.17
     },
     {
-     "address": "447 SIXTH RANGE RD",
-     "price": 500000.0,
-     "date": "2023-12-05",
-     "sqft": 1816.0,
+     "address": "611 NO PEMBROKE RD",
+     "price": 625000.0,
+     "date": "2026-02-19",
+     "sqft": 2340.0,
      "beds": 3.0,
-     "miles": 1.6
+     "miles": 1.36
     }
    ],
    "sale_date": "2025-01-31",
@@ -6082,7 +6082,7 @@
    "address": "47 BROADWAY",
    "kind": "sold",
    "estimate": 423849,
-   "low": 388592,
+   "low": 388591,
    "high": 491041,
    "comps": [
     {
@@ -6307,7 +6307,7 @@
    "address": "424 DEERPATH LANE",
    "kind": "sold",
    "estimate": 571995,
-   "low": 524553,
+   "low": 524552,
    "high": 678075,
    "comps": [
     {
@@ -6398,7 +6398,7 @@
    "kind": "sold",
    "estimate": 537410,
    "low": 407547,
-   "high": 634343,
+   "high": 634344,
    "comps": [
     {
      "address": "235 BUCK ST",
@@ -7072,7 +7072,7 @@
    "address": "473 PEMBROKE ST",
    "kind": "sold",
    "estimate": 527390,
-   "low": 517125,
+   "low": 517124,
    "high": 601939,
    "comps": [
     {
@@ -7118,7 +7118,7 @@
    "kind": "sold",
    "estimate": 409404,
    "low": 333913,
-   "high": 451319,
+   "high": 451318,
    "comps": [
     {
      "address": "33 PLEASANT ST",
@@ -7612,7 +7612,7 @@
    "address": "88 1/2 BROADWAY",
    "kind": "sold",
    "estimate": 324719,
-   "low": 290915,
+   "low": 290916,
    "high": 356638,
    "comps": [
     {
@@ -7747,7 +7747,7 @@
    "address": "521A&B FOURTH RANGE RD",
    "kind": "sold",
    "estimate": 666197,
-   "low": 611695,
+   "low": 611694,
    "high": 723540,
    "comps": [
     {
@@ -9134,7 +9134,7 @@
    "address": "13 PHEASANT RUN",
    "kind": "sold",
    "estimate": 703496,
-   "low": 641761,
+   "low": 641760,
    "high": 727351,
    "comps": [
     {
@@ -9314,7 +9314,7 @@
    "address": "29 PEASLEE DR",
    "kind": "sold",
    "estimate": 525001,
-   "low": 470045,
+   "low": 470046,
    "high": 539752,
    "comps": [
     {
@@ -9538,7 +9538,7 @@
   {
    "address": "803 CROSS COUNTRY RD",
    "kind": "sold",
-   "estimate": 644152,
+   "estimate": 644151,
    "low": 609626,
    "high": 715528,
    "comps": [
@@ -9629,7 +9629,7 @@
    "address": "433 MICOL RD",
    "kind": "sold",
    "estimate": 617560,
-   "low": 610045,
+   "low": 610046,
    "high": 631363,
    "comps": [
     {
@@ -9943,8 +9943,8 @@
   {
    "address": "60-62 FRONT ST",
    "kind": "sold",
-   "estimate": 449577,
-   "low": 381399,
+   "estimate": 449578,
+   "low": 381400,
    "high": 529920,
    "comps": [
     {
@@ -10117,7 +10117,7 @@
    "kind": "sold",
    "estimate": 495340,
    "low": 447142,
-   "high": 510213,
+   "high": 510214,
    "comps": [
     {
      "address": "15 FAIRVIEW AVE",
@@ -10295,7 +10295,7 @@
   {
    "address": "194-196 MAIN ST",
    "kind": "sold",
-   "estimate": 728826,
+   "estimate": 728825,
    "low": 500219,
    "high": 751919,
    "comps": [
@@ -10648,7 +10648,7 @@
    "address": "456 FAIRWAY DR",
    "kind": "sold",
    "estimate": 525001,
-   "low": 470045,
+   "low": 470046,
    "high": 587239,
    "comps": [
     {
@@ -10874,7 +10874,7 @@
    "kind": "sold",
    "estimate": 742101,
    "low": 697559,
-   "high": 833162,
+   "high": 833161,
    "comps": [
     {
      "address": "513 JACKS DR",
@@ -10919,7 +10919,7 @@
    "kind": "sold",
    "estimate": 742101,
    "low": 697559,
-   "high": 833162,
+   "high": 833161,
    "comps": [
     {
      "address": "513 JACKS DR",
@@ -11144,7 +11144,7 @@
    "kind": "sold",
    "estimate": 584382,
    "low": 512484,
-   "high": 616098,
+   "high": 616097,
    "comps": [
     {
      "address": "634 BOROUGH RD",
@@ -11189,7 +11189,7 @@
    "kind": "sold",
    "estimate": 593550,
    "low": 566261,
-   "high": 776059,
+   "high": 776058,
    "comps": [
     {
      "address": "667 BOROUGH RD",
@@ -11639,7 +11639,7 @@
    "kind": "sold",
    "estimate": 682965,
    "low": 564116,
-   "high": 699319,
+   "high": 699318,
    "comps": [
     {
      "address": "503 ASHLEY DR",
@@ -11728,7 +11728,7 @@
    "address": "404 NO PEMBROKE RD",
    "kind": "sold",
    "estimate": 650930,
-   "low": 508386,
+   "low": 560559,
    "high": 685157,
    "comps": [
     {
@@ -11748,20 +11748,20 @@
      "miles": 0.19
     },
     {
-     "address": "447 SIXTH RANGE RD",
-     "price": 500000.0,
-     "date": "2023-12-05",
-     "sqft": 1816.0,
-     "beds": 3.0,
-     "miles": 1.16
-    },
-    {
      "address": "14 BRITTANY CIRCLE",
      "price": 640000.0,
      "date": "2026-08-17",
      "sqft": 1832.0,
      "beds": 3.0,
      "miles": 4.02
+    },
+    {
+     "address": "214  DEARBORN RD",
+     "price": 560000.0,
+     "date": "2026-05-12",
+     "sqft": 1872.0,
+     "beds": 3.0,
+     "miles": 3.89
     }
    ],
    "sale_date": "2022-08-26",
@@ -11818,7 +11818,7 @@
    "address": "916 BOROUGH RD",
    "kind": "sold",
    "estimate": 543704,
-   "low": 527890,
+   "low": 527889,
    "high": 656150,
    "comps": [
     {
@@ -12088,7 +12088,7 @@
    "address": "11 HILLCREST AVE",
    "kind": "sold",
    "estimate": 507813,
-   "low": 427825,
+   "low": 427824,
    "high": 568913,
    "comps": [
     {
@@ -12403,7 +12403,7 @@
    "address": "210 PEMBROKE ST",
    "kind": "sold",
    "estimate": 678411,
-   "low": 651643,
+   "low": 651642,
    "high": 736792,
    "comps": [
     {
@@ -12807,7 +12807,7 @@
   {
    "address": "634 CROSS COUNTRY RD",
    "kind": "sold",
-   "estimate": 593789,
+   "estimate": 619672,
    "low": 505405,
    "high": 668847,
    "comps": [
@@ -12818,14 +12818,6 @@
      "sqft": 1824.0,
      "beds": 2.0,
      "miles": 1.2
-    },
-    {
-     "address": "447 SIXTH RANGE RD",
-     "price": 500000.0,
-     "date": "2023-12-05",
-     "sqft": 1816.0,
-     "beds": 3.0,
-     "miles": 0.49
     },
     {
      "address": "338 NO PEMBROKE RD",
@@ -12842,6 +12834,14 @@
      "sqft": 2034.0,
      "beds": 3.0,
      "miles": 2.09
+    },
+    {
+     "address": "611 NO PEMBROKE RD",
+     "price": 625000.0,
+     "date": "2026-02-19",
+     "sqft": 2340.0,
+     "beds": 3.0,
+     "miles": 1.44
     }
    ],
    "sale_date": "2022-05-13",
@@ -12854,7 +12854,7 @@
    "kind": "sold",
    "estimate": 491951,
    "low": 348438,
-   "high": 577044,
+   "high": 577045,
    "comps": [
     {
      "address": "9 PINE ST",
@@ -13385,7 +13385,7 @@
    "address": "849A&B BOROUGH RD",
    "kind": "sold",
    "estimate": 941555,
-   "low": 801345,
+   "low": 801344,
    "high": 1136285,
    "comps": [
     {
@@ -13467,7 +13467,7 @@
    "address": "653 NO PEMBROKE RD",
    "kind": "sold",
    "estimate": 585723,
-   "low": 558434,
+   "low": 558435,
    "high": 768232,
    "comps": [
     {
@@ -13603,7 +13603,7 @@
    "kind": "sold",
    "estimate": 464317,
    "low": 408957,
-   "high": 494955,
+   "high": 494954,
    "comps": [
     {
      "address": "12 MILLARD ST",
@@ -14169,7 +14169,7 @@
   {
    "address": "664 Borough Rd",
    "kind": "listed",
-   "estimate": 417020,
+   "estimate": 417019,
    "low": 395405,
    "high": 636988,
    "comps": [
@@ -14258,7 +14258,7 @@
    "address": "412 Buck St",
    "kind": "listed",
    "estimate": 622793,
-   "low": 571876,
+   "low": 571877,
    "high": 656167,
    "comps": [
     {
