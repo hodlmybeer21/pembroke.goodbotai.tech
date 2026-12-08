@@ -1,25 +1,14 @@
 {
- "generated_at": "2026-12-07T10:31:15.170052Z",
+ "generated_at": "2026-12-08T10:31:15.724202Z",
  "source": "https://www.pembroke-nh.com/calendar.aspx",
- "today": "2026-12-07",
+ "today": "2026-12-08",
  "counts": {
-  "events": 19,
-  "meetings": 10,
+  "events": 18,
+  "meetings": 9,
   "other": 9,
   "errors": 0
  },
  "meetings": [
-  {
-   "date": "2026-12-07",
-   "time": "5:30 PM",
-   "all_day": false,
-   "title": "Roads Committee Meeting",
-   "eid": "546",
-   "url": "https://www.pembroke-nh.com/Calendar.aspx?EID=546",
-   "is_meeting": true,
-   "last_meeting": null,
-   "last_minutes_url": null
-  },
   {
    "date": "2026-12-08",
    "time": "6:30 PM",
