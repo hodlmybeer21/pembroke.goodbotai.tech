@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-08T10:31:15.724202Z",
+ "generated_at": "2026-12-09T10:31:17.567968Z",
  "source": "https://www.pembroke-nh.com/calendar.aspx",
- "today": "2026-12-08",
+ "today": "2026-12-09",
  "counts": {
   "events": 18,
   "meetings": 9,
@@ -10,12 +10,12 @@
  },
  "meetings": [
   {
-   "date": "2026-12-08",
-   "time": "6:30 PM",
+   "date": "2026-12-14",
+   "time": "5:00 PM",
    "all_day": false,
-   "title": "Planning Board Workshop",
-   "eid": "441",
-   "url": "https://www.pembroke-nh.com/Calendar.aspx?EID=441",
+   "title": "Energy Committee Meeting",
+   "eid": "547",
+   "url": "https://www.pembroke-nh.com/Calendar.aspx?EID=547",
    "is_meeting": true,
    "last_meeting": null,
    "last_minutes_url": null
