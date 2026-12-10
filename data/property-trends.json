@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-29T18:04:26.851121+00:00",
+ "generated_at": "2026-12-10T18:01:51.059390+00:00",
  "tax_rate": 21.84,
  "tax_rate_history": {
   "2024": 19.64,
@@ -213,22 +213,22 @@
    "lon": null
   },
   {
-   "address": "228 PEMBROKE HILL RD",
-   "sale_price": 480000,
-   "sale_date": "2025-12-04",
-   "assessed": 309200.0,
-   "pct": 55.2,
-   "tax_bill": 6753,
-   "lat": null,
-   "lon": null
-  },
-  {
    "address": "60-62 BROADWAY",
    "sale_price": 845000,
    "sale_date": "2026-03-05",
    "assessed": 544500.0,
    "pct": 55.2,
    "tax_bill": 11892,
+   "lat": null,
+   "lon": null
+  },
+  {
+   "address": "228 PEMBROKE HILL RD",
+   "sale_price": 480000,
+   "sale_date": "2025-12-04",
+   "assessed": 309200.0,
+   "pct": 55.2,
+   "tax_bill": 6753,
    "lat": null,
    "lon": null
   },

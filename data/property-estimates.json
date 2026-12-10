@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-09T10:30:26.709318+00:00",
+ "generated_at": "2026-12-10T18:01:51.120754+00:00",
  "method": "Median of up to four comparable recent arm's-length sales in Pembroke, each adjusted to the home's square footage using the price per square foot fitted across all qualified sales in the pool. Homes with fewer than three comparable sales get no estimate. This is an estimate, not an appraisal.",
  "pool_size": 162,
  "price_per_sqft_slope": 139.76,
- "count": 325,
+ "count": 317,
  "median_spread_pct": 23.6,
  "estimates": [
   {
@@ -7179,7 +7179,7 @@
      "date": "2026-03-27",
      "sqft": 2070.0,
      "beds": 4.0,
-     "miles": 0.52
+     "miles": 0.53
     },
     {
      "address": "44 SHERWOOD MEADOWS",
@@ -11745,7 +11745,7 @@
      "date": "2025-03-20",
      "sqft": 1696.0,
      "beds": 3.0,
-     "miles": 0.19
+     "miles": 0.18
     },
     {
      "address": "14 BRITTANY CIRCLE",
@@ -14131,174 +14131,6 @@
    "cama": "VE-0160-000-000"
   },
   {
-   "address": "311 Academy Rd",
-   "kind": "listed",
-   "estimate": 944350,
-   "low": 804140,
-   "high": 1139080,
-   "comps": [
-    {
-     "address": "927 BOROUGH RD",
-     "price": 915000.0,
-     "date": "2025-10-21",
-     "sqft": 4162.0,
-     "beds": 4.0,
-     "miles": 5.41
-    },
-    {
-     "address": "439 TERRIE DR",
-     "price": 675000.0,
-     "date": "2025-05-23",
-     "sqft": 3448.0,
-     "beds": 4.0,
-     "miles": 1.93
-    },
-    {
-     "address": "821 CROSS COUNTRY RD",
-     "price": 975000.0,
-     "date": "2026-04-03",
-     "sqft": 3198.0,
-     "beds": 4.0,
-     "miles": 4.23
-    }
-   ],
-   "list_price": 1190000.0,
-   "assessed": 930038.0,
-   "cama": "264-0045-014-001"
-  },
-  {
-   "address": "664 Borough Rd",
-   "kind": "listed",
-   "estimate": 417019,
-   "low": 395405,
-   "high": 636988,
-   "comps": [
-    {
-     "address": "701 ELEY LANE",
-     "price": 400000.0,
-     "date": "2026-06-11",
-     "sqft": 1164.0,
-     "beds": 3.0,
-     "miles": 0.43
-    },
-    {
-     "address": "3 OLD BEAR BROOK RD",
-     "price": 410000.0,
-     "date": "2025-04-29",
-     "sqft": 1260.0,
-     "beds": 2.0,
-     "miles": 4.03
-    },
-    {
-     "address": "647 CROSS COUNTRY RD",
-     "price": 630000.0,
-     "date": "2026-05-20",
-     "sqft": 1248.0,
-     "beds": 3.0,
-     "miles": 1.37
-    },
-    {
-     "address": "719 ELEY LANE",
-     "price": 375000.0,
-     "date": "2025-03-11",
-     "sqft": 1152.0,
-     "beds": 3.0,
-     "miles": 0.4
-    }
-   ],
-   "list_price": 1050000.0,
-   "assessed": 452102.0,
-   "cama": "561-0080-000-000"
-  },
-  {
-   "address": "480 Woodlawn Ridge Rd",
-   "kind": "listed",
-   "estimate": 657164,
-   "low": 613505,
-   "high": 712211,
-   "comps": [
-    {
-     "address": "439 TERRIE DR",
-     "price": 675000.0,
-     "date": "2025-05-23",
-     "sqft": 3448.0,
-     "beds": 4.0,
-     "miles": 0.58
-    },
-    {
-     "address": "564A&B THIRD RANGE RD",
-     "price": 585000.0,
-     "date": "2025-07-28",
-     "sqft": 2464.0,
-     "beds": 4.0,
-     "miles": 1.17
-    },
-    {
-     "address": "158A&B TINA DR",
-     "price": 625000.0,
-     "date": "2026-06-18",
-     "sqft": 2384.0,
-     "beds": 4.0,
-     "miles": 2.73
-    },
-    {
-     "address": "13 HILLCREST AVE",
-     "price": 570000.0,
-     "date": "2025-11-10",
-     "sqft": 2412.0,
-     "beds": 4.0,
-     "miles": 2.59
-    }
-   ],
-   "list_price": 714900.0,
-   "assessed": 574800.0,
-   "cama": "634-0008-000-000"
-  },
-  {
-   "address": "412 Buck St",
-   "kind": "listed",
-   "estimate": 622793,
-   "low": 571877,
-   "high": 656167,
-   "comps": [
-    {
-     "address": "237 FOURTH RANGE RD",
-     "price": 625000.0,
-     "date": "2025-03-10",
-     "sqft": 2637.0,
-     "beds": 4.0,
-     "miles": 0.87
-    },
-    {
-     "address": "307 PEMBROKE ST",
-     "price": 605000.0,
-     "date": "2025-03-24",
-     "sqft": 3097.0,
-     "beds": 4.0,
-     "miles": 1.54
-    },
-    {
-     "address": "473 PEMBROKE ST",
-     "price": 600000.0,
-     "date": "2024-08-07",
-     "sqft": 2472.0,
-     "beds": 4.0,
-     "miles": 2.66
-    },
-    {
-     "address": "469 PEMBROKE ST",
-     "price": 485000.0,
-     "date": "2025-08-05",
-     "sqft": 2099.0,
-     "beds": 4.0,
-     "miles": 2.65
-    }
-   ],
-   "list_price": 649900.0,
-   "assessed": 536300.0,
-   "cama": "941-0039-000-000"
-  },
-  {
    "address": "643 4Th Range Rd",
    "kind": "listed",
    "estimate": 490568,
@@ -14338,177 +14170,9 @@
      "miles": 1.77
     }
    ],
-   "list_price": 550000.0,
+   "list_price": 524900.0,
    "assessed": 459900.0,
    "cama": "561-0111-002-000"
-  },
-  {
-   "address": "632 4Th Range Rd",
-   "kind": "listed",
-   "estimate": 488548,
-   "low": 422921,
-   "high": 641181,
-   "comps": [
-    {
-     "address": "526 PEMBROKE ST",
-     "price": 435000.0,
-     "date": "2026-07-06",
-     "sqft": 1313.0,
-     "beds": 3.0,
-     "miles": 1.21
-    },
-    {
-     "address": "701 ELEY LANE",
-     "price": 400000.0,
-     "date": "2026-06-11",
-     "sqft": 1164.0,
-     "beds": 3.0,
-     "miles": 0.87
-    },
-    {
-     "address": "435 TERRIE DR",
-     "price": 540000.0,
-     "date": "2026-08-13",
-     "sqft": 1328.0,
-     "beds": 3.0,
-     "miles": 1.84
-    },
-    {
-     "address": "647 CROSS COUNTRY RD",
-     "price": 630000.0,
-     "date": "2026-05-20",
-     "sqft": 1248.0,
-     "beds": 3.0,
-     "miles": 1.65
-    }
-   ],
-   "list_price": 470000.0,
-   "assessed": 427200.0,
-   "cama": "561-0002-000-000"
-  },
-  {
-   "address": "241 Pembroke St",
-   "kind": "listed",
-   "estimate": 414249,
-   "low": 270242,
-   "high": 504406,
-   "comps": [
-    {
-     "address": "550 BUCK ST",
-     "price": 490000.0,
-     "date": "2025-09-29",
-     "sqft": 2923.0,
-     "beds": 4.0,
-     "miles": 2.14
-    },
-    {
-     "address": "259 PEMBROKE ST",
-     "price": 426000.0,
-     "date": "2026-03-09",
-     "sqft": 1820.0,
-     "beds": 3.0,
-     "miles": 0.17
-    },
-    {
-     "address": "367 PEMBROKE ST",
-     "price": 365000.0,
-     "date": "2025-11-26",
-     "sqft": 3059.0,
-     "beds": 5.0,
-     "miles": 1.11
-    }
-   ],
-   "list_price": 425000.0,
-   "assessed": 436700.0,
-   "cama": "266-0041-000-000"
-  },
-  {
-   "address": "9 Pleasant St",
-   "kind": "listed",
-   "estimate": 475638,
-   "low": 420277,
-   "high": 506275,
-   "comps": [
-    {
-     "address": "12 MILLARD ST",
-     "price": 480000.0,
-     "date": "2026-05-12",
-     "sqft": 1514.0,
-     "beds": 3.0,
-     "miles": 0.23
-    },
-    {
-     "address": "8 SKYVIEW TERRACE",
-     "price": 450000.0,
-     "date": "2025-11-26",
-     "sqft": 1578.0,
-     "beds": 3.0,
-     "miles": 0.4
-    },
-    {
-     "address": "233 PEMBROKE ST",
-     "price": 475000.0,
-     "date": "2025-12-17",
-     "sqft": 1638.0,
-     "beds": 3.0,
-     "miles": 0.65
-    },
-    {
-     "address": "5 FAIRVIEW AVE",
-     "price": 407000.0,
-     "date": "2025-03-31",
-     "sqft": 1607.0,
-     "beds": 3.0,
-     "miles": 0.33
-    }
-   ],
-   "list_price": 399900.0,
-   "assessed": 274600.0,
-   "cama": "VW-0017-000-000"
-  },
-  {
-   "address": "153 Buck St",
-   "kind": "listed",
-   "estimate": 381618,
-   "low": 324070,
-   "high": 450650,
-   "comps": [
-    {
-     "address": "6 CENTRAL ST",
-     "price": 295000.0,
-     "date": "2026-07-31",
-     "sqft": 1096.0,
-     "beds": 2.0,
-     "miles": 0.33
-    },
-    {
-     "address": "23 PLEASANT ST",
-     "price": 320000.0,
-     "date": "2025-09-29",
-     "sqft": 914.0,
-     "beds": 2.0,
-     "miles": 0.52
-    },
-    {
-     "address": "32 TURNPIKE ST",
-     "price": 370000.0,
-     "date": "2026-06-15",
-     "sqft": 1170.0,
-     "beds": 3.0,
-     "miles": 0.08
-    },
-    {
-     "address": "12 MILLARD ST",
-     "price": 480000.0,
-     "date": "2026-05-12",
-     "sqft": 1514.0,
-     "beds": 3.0,
-     "miles": 0.18
-    }
-   ],
-   "list_price": 390000.0,
-   "assessed": 270300.0,
-   "cama": "266-0180-000-000"
   }
  ]
 }
