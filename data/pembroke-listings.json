@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-10T18:01:48+00:00",
-  "count": 38,
+  "generated_at": "2026-12-11T10:30:25+00:00",
+  "count": 54,
   "listings": [
     {
       "address": "311 Academy Rd",
@@ -24,7 +24,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 57,
+      "days_on_market": 58,
       "price_per_sqft": 272
     },
     {
@@ -49,8 +49,58 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 120,
+      "days_on_market": 121,
       "price_per_sqft": 809
+    },
+    {
+      "address": "841 Cross Country Rd",
+      "city": "Pembroke",
+      "state": "NH",
+      "zip": "03275",
+      "list_price": 999900,
+      "beds": 4,
+      "baths": 3,
+      "sqft": 3147,
+      "year_built": 2026,
+      "property_type": "Single Family",
+      "lot_acres": 2.54,
+      "lot_sqft": 110642,
+      "lat": 43.206096,
+      "lon": -71.421417,
+      "source_url": "https://www.movoto.com/pembroke-nh/841-cross-country-rd-pembroke-nh-03275-890_5115978/",
+      "source": "movoto",
+      "photo_url": "https://pi.movoto.com/p/890/5115978_0_Uemfme_p.webp",
+      "mls_number": "5115978",
+      "status": "PENDING",
+      "postal_city": "Pembroke",
+      "town": "Pembroke",
+      "days_on_market": 43,
+      "price_per_sqft": null
+    },
+    {
+      "address": "426 Grady Ln #34",
+      "city": "Pembroke",
+      "state": "NH",
+      "zip": "03275",
+      "list_price": 966544,
+      "beds": 3,
+      "baths": 3,
+      "sqft": 2319,
+      "year_built": null,
+      "property_type": "Single Family",
+      "lot_acres": null,
+      "lot_sqft": 0,
+      "lat": 43.168187,
+      "lon": -71.446532,
+      "source_url": "https://www.movoto.com/pembroke-nh/426-grady-ln-apt-34-pembroke-nh-03275-890_5095512/",
+      "source": "movoto",
+      "photo_url": "https://pi.movoto.com/p/890/5095512_0_Rq7AMU_p.webp",
+      "mls_number": "5095512",
+      "status": "PENDING",
+      "postal_city": "Pembroke",
+      "town": "Pembroke",
+      "days_on_market": 175,
+      "price_per_sqft": null
     },
     {
       "address": "348 Brickett Hill Rd #3",
@@ -74,7 +124,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 49,
+      "days_on_market": 50,
       "price_per_sqft": 461
     },
     {
@@ -99,7 +149,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 772,
+      "days_on_market": 773,
       "price_per_sqft": 377
     },
     {
@@ -124,7 +174,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 772,
+      "days_on_market": 773,
       "price_per_sqft": 412
     },
     {
@@ -149,7 +199,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 265,
+      "days_on_market": 266,
       "price_per_sqft": 354
     },
     {
@@ -174,7 +224,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 81,
+      "days_on_market": 82,
       "price_per_sqft": 245
     },
     {
@@ -199,7 +249,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 58,
+      "days_on_market": 59,
       "price_per_sqft": 357
     },
     {
@@ -214,17 +264,17 @@
       "year_built": 2025,
       "property_type": "Condo",
       "lot_acres": null,
-      "lot_sqft": null,
+      "lot_sqft": 0,
       "lat": 43.1658937,
       "lon": -71.4486939,
       "source_url": "https://www.redfin.com/NH/Pembroke/441-Blane-Cir-03275/unit-12/home/194773625",
-      "source": "redfin",
+      "source": "movoto",
       "photo_url": "https://ssl.cdn-redfin.com/photo/154/islphoto/696/genIslnoResize.5102696_0.webp",
       "mls_number": "5102696",
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 132,
+      "days_on_market": 133,
       "price_per_sqft": 418
     },
     {
@@ -249,7 +299,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 772,
+      "days_on_market": 773,
       "price_per_sqft": 349
     },
     {
@@ -274,7 +324,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 772,
+      "days_on_market": 773,
       "price_per_sqft": 351
     },
     {
@@ -299,7 +349,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 265,
+      "days_on_market": 266,
       "price_per_sqft": 395
     },
     {
@@ -324,8 +374,58 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 772,
+      "days_on_market": 773,
       "price_per_sqft": 394
+    },
+    {
+      "address": "431 Blane Cir #08",
+      "city": "Pembroke",
+      "state": "NH",
+      "zip": "03275",
+      "list_price": 753129,
+      "beds": 3,
+      "baths": 2,
+      "sqft": 1762,
+      "year_built": null,
+      "property_type": "Single Family",
+      "lot_acres": null,
+      "lot_sqft": 0,
+      "lat": 43.16639,
+      "lon": -71.449667,
+      "source_url": "https://www.movoto.com/pembroke-nh/431-blane-cir-apt-8-pembroke-nh-03275-890_4985429/",
+      "source": "movoto",
+      "photo_url": "https://pi.movoto.com/p/890/5113077_0_3Nq37A_p.webp",
+      "mls_number": "5113077",
+      "status": "PENDING",
+      "postal_city": "Pembroke",
+      "town": "Pembroke",
+      "days_on_market": 65,
+      "price_per_sqft": null
+    },
+    {
+      "address": "101 24 Brickett Hill Rd # -1",
+      "city": "Pembroke",
+      "state": "NH",
+      "zip": "03275",
+      "list_price": 750000,
+      "beds": null,
+      "baths": null,
+      "sqft": null,
+      "year_built": null,
+      "property_type": "Land",
+      "lot_acres": 9.5,
+      "lot_sqft": 413820,
+      "lat": 43.178224,
+      "lon": -71.463755,
+      "source_url": "https://www.movoto.com/pembroke-nh/101-brickett-hill-rd-1-pembroke-nh-03275-890_5068114/",
+      "source": "movoto",
+      "photo_url": "https://pi.movoto.com/p/890/5111756_0_fvFBUY_p.webp",
+      "mls_number": "5111756",
+      "status": "ACTIVE",
+      "postal_city": "Pembroke",
+      "town": "Pembroke",
+      "days_on_market": 73,
+      "price_per_sqft": null
     },
     {
       "address": "101-1&2&4 Brickett Hill Rd Unit 01 02 04",
@@ -349,7 +449,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 73,
+      "days_on_market": 74,
       "price_per_sqft": null
     },
     {
@@ -374,7 +474,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 1,
+      "days_on_market": 2,
       "price_per_sqft": 345
     },
     {
@@ -399,7 +499,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 265,
+      "days_on_market": 266,
       "price_per_sqft": 397
     },
     {
@@ -424,7 +524,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 772,
+      "days_on_market": 773,
       "price_per_sqft": 357
     },
     {
@@ -449,7 +549,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 772,
+      "days_on_market": 773,
       "price_per_sqft": 398
     },
     {
@@ -474,7 +574,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 49,
+      "days_on_market": 50,
       "price_per_sqft": 401
     },
     {
@@ -499,7 +599,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 49,
+      "days_on_market": 50,
       "price_per_sqft": 317
     },
     {
@@ -524,7 +624,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 772,
+      "days_on_market": 773,
       "price_per_sqft": 409
     },
     {
@@ -549,7 +649,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 155,
+      "days_on_market": 156,
       "price_per_sqft": 238
     },
     {
@@ -574,7 +674,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 772,
+      "days_on_market": 773,
       "price_per_sqft": 432
     },
     {
@@ -599,7 +699,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 772,
+      "days_on_market": 773,
       "price_per_sqft": 453
     },
     {
@@ -624,7 +724,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 772,
+      "days_on_market": 773,
       "price_per_sqft": 402
     },
     {
@@ -649,7 +749,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 772,
+      "days_on_market": 773,
       "price_per_sqft": 455
     },
     {
@@ -674,7 +774,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 772,
+      "days_on_market": 773,
       "price_per_sqft": 450
     },
     {
@@ -699,7 +799,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 52,
+      "days_on_market": 53,
       "price_per_sqft": 227
     },
     {
@@ -724,8 +824,108 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 59,
+      "days_on_market": 60,
       "price_per_sqft": 295
+    },
+    {
+      "address": "7 Keystone Ln # -9",
+      "city": "Pembroke",
+      "state": "NH",
+      "zip": "03275",
+      "list_price": 499900,
+      "beds": 3,
+      "baths": 2,
+      "sqft": 3213,
+      "year_built": 1900,
+      "property_type": "Multifamily",
+      "lot_acres": 0.49,
+      "lot_sqft": 21344,
+      "lat": 43.130398,
+      "lon": -71.457693,
+      "source_url": "https://www.movoto.com/pembroke-nh/7-keystone-ln-apt-9-pembroke-nh-03275-890_5120016/",
+      "source": "movoto",
+      "photo_url": "https://pi.movoto.com/p/890/5120016_0_jnvAij_p.webp",
+      "mls_number": "5120016",
+      "status": "ACTIVE",
+      "postal_city": "Pembroke",
+      "town": "Pembroke",
+      "days_on_market": 0,
+      "price_per_sqft": null
+    },
+    {
+      "address": "7-9 Keystone Ln",
+      "city": "Pembroke",
+      "state": "NH",
+      "zip": "03275",
+      "list_price": 499900,
+      "beds": 3,
+      "baths": 2.0,
+      "sqft": 3213,
+      "year_built": 1900,
+      "property_type": "Townhouse",
+      "lot_acres": 0.49,
+      "lot_sqft": 21344,
+      "lat": 43.1304046,
+      "lon": -71.4574829,
+      "source_url": "https://www.redfin.com/NH/Pembroke/9-Keystone-Ln-03275/home/88236010",
+      "source": "redfin",
+      "photo_url": "https://ssl.cdn-redfin.com/photo/154/islphoto/016/genIslnoResize.P5120016_0.webp",
+      "mls_number": "P5120016",
+      "status": "Active",
+      "postal_city": "Pembroke",
+      "town": "Pembroke",
+      "days_on_market": 1,
+      "price_per_sqft": 156
+    },
+    {
+      "address": "449 Buck St",
+      "city": "Pembroke",
+      "state": "NH",
+      "zip": "03275",
+      "list_price": 479000,
+      "beds": 3,
+      "baths": 1,
+      "sqft": 1759,
+      "year_built": 1969,
+      "property_type": "Single Family",
+      "lot_acres": 1.04,
+      "lot_sqft": 45302,
+      "lat": 43.152394,
+      "lon": -71.424469,
+      "source_url": "https://www.movoto.com/suncook-nh/449-buck-st-suncook-nh-03275/pid_s1xlyf4nih/",
+      "source": "movoto",
+      "photo_url": "https://pi.movoto.com/p/890/5106497_0_QmAA7b_p.webp",
+      "mls_number": "5106497",
+      "status": "PENDING",
+      "postal_city": "Pembroke",
+      "town": "Pembroke",
+      "days_on_market": 107,
+      "price_per_sqft": null
+    },
+    {
+      "address": "96 Broadway",
+      "city": "Pembroke",
+      "state": "NH",
+      "zip": "03275",
+      "list_price": 475000,
+      "beds": 3,
+      "baths": 2,
+      "sqft": 1663,
+      "year_built": 1927,
+      "property_type": "Single Family",
+      "lot_acres": 0.57,
+      "lot_sqft": 24829,
+      "lat": 43.139892,
+      "lon": -71.453517,
+      "source_url": "https://www.movoto.com/suncook-nh/96-broadway-suncook-nh-03275/pid_z7ulyf4nih/",
+      "source": "movoto",
+      "photo_url": "https://pi.movoto.com/p/890/5117282_0_MnmiBM_p.webp",
+      "mls_number": "5117282",
+      "status": "PENDING",
+      "postal_city": "Pembroke",
+      "town": "Pembroke",
+      "days_on_market": 31,
+      "price_per_sqft": null
     },
     {
       "address": "220 Belknap Dr Unit A",
@@ -749,8 +949,33 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 60,
+      "days_on_market": 61,
       "price_per_sqft": 253
+    },
+    {
+      "address": "6 Donna Dr",
+      "city": "Pembroke",
+      "state": "NH",
+      "zip": "03275",
+      "list_price": 439000,
+      "beds": 3,
+      "baths": 2,
+      "sqft": 1688,
+      "year_built": 1986,
+      "property_type": "Single Family",
+      "lot_acres": 0.47,
+      "lot_sqft": 20473,
+      "lat": 43.159723,
+      "lon": -71.471975,
+      "source_url": "https://www.movoto.com/suncook-nh/6-donna-dr-suncook-nh-03275/pid_2vqlyf4nih/",
+      "source": "movoto",
+      "photo_url": "https://pi.movoto.com/p/890/5116797_0_iejMVr_p.webp",
+      "mls_number": "5116797",
+      "status": "PENDING",
+      "postal_city": "Pembroke",
+      "town": "Pembroke",
+      "days_on_market": 36,
+      "price_per_sqft": null
     },
     {
       "address": "241 Pembroke St",
@@ -774,8 +999,58 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 42,
+      "days_on_market": 43,
       "price_per_sqft": 178
+    },
+    {
+      "address": "412 Grandview Rd",
+      "city": "Pembroke",
+      "state": "NH",
+      "zip": "03275",
+      "list_price": 420000,
+      "beds": 3,
+      "baths": 1,
+      "sqft": 1116,
+      "year_built": 1964,
+      "property_type": "Single Family",
+      "lot_acres": 0.34,
+      "lot_sqft": 14810,
+      "lat": 43.161211,
+      "lon": -71.467985,
+      "source_url": "https://www.movoto.com/suncook-nh/412-grandview-rd-suncook-nh-03275/pid_c7vlyf4nih/",
+      "source": "movoto",
+      "photo_url": "https://pi.movoto.com/p/890/5115383_0_6EYNvv_p.webp",
+      "mls_number": "5115383",
+      "status": "PENDING",
+      "postal_city": "Pembroke",
+      "town": "Pembroke",
+      "days_on_market": 49,
+      "price_per_sqft": null
+    },
+    {
+      "address": "0 Poor Town Rd",
+      "city": "Pembroke",
+      "state": "NH",
+      "zip": "03275",
+      "list_price": 400000,
+      "beds": null,
+      "baths": null,
+      "sqft": null,
+      "year_built": null,
+      "property_type": "Land",
+      "lot_acres": 67.37,
+      "lot_sqft": 2934637,
+      "lat": 43.146748,
+      "lon": -71.457568,
+      "source_url": "https://www.movoto.com/pembroke-nh/0-poor-town-rd-pembroke-nh-03275-890_4849683/",
+      "source": "movoto",
+      "photo_url": "https://pi.movoto.com/p/890/5048057_0_62UiMJ_p.webp",
+      "mls_number": "5048057",
+      "status": "ACTIVE",
+      "postal_city": "Pembroke",
+      "town": "Pembroke",
+      "days_on_market": 535,
+      "price_per_sqft": null
     },
     {
       "address": "0 Poor Town Rd #4",
@@ -799,7 +1074,57 @@
       "status": "Active",
       "postal_city": "Allenstown",
       "town": "Pembroke",
-      "days_on_market": 526,
+      "days_on_market": 527,
+      "price_per_sqft": null
+    },
+    {
+      "address": "417 E Meadow Ln",
+      "city": "Pembroke",
+      "state": "NH",
+      "zip": "03275",
+      "list_price": 400000,
+      "beds": 3,
+      "baths": 2,
+      "sqft": 1374,
+      "year_built": 1960,
+      "property_type": "Single Family",
+      "lot_acres": 1.8,
+      "lot_sqft": 78408,
+      "lat": 43.153794,
+      "lon": -71.429023,
+      "source_url": "https://www.movoto.com/suncook-nh/417-e-meadow-ln-suncook-nh-03275/pid_apslyf4nih/",
+      "source": "movoto",
+      "photo_url": "https://pi.movoto.com/p/890/5117474_0_Iazmaz_p.webp",
+      "mls_number": "5117474",
+      "status": "PENDING",
+      "postal_city": "Pembroke",
+      "town": "Pembroke",
+      "days_on_market": 30,
+      "price_per_sqft": null
+    },
+    {
+      "address": "755 Robinson Rd",
+      "city": "Pembroke",
+      "state": "NH",
+      "zip": "03275",
+      "list_price": 400000,
+      "beds": 2,
+      "baths": 1,
+      "sqft": 2075,
+      "year_built": 2000,
+      "property_type": "Single Family",
+      "lot_acres": 4.0,
+      "lot_sqft": 174240,
+      "lat": 43.229457,
+      "lon": -71.458846,
+      "source_url": "https://www.movoto.com/suncook-nh/755-robinson-rd-suncook-nh-03275/pid_u0tlyf4nih/",
+      "source": "movoto",
+      "photo_url": "https://pi.movoto.com/p/890/5114137_0_riUmJI_p.webp",
+      "mls_number": "5114137",
+      "status": "PENDING",
+      "postal_city": "Pembroke",
+      "town": "Pembroke",
+      "days_on_market": 58,
       "price_per_sqft": null
     },
     {
@@ -824,7 +1149,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 25,
+      "days_on_market": 26,
       "price_per_sqft": 257
     },
     {
@@ -849,8 +1174,33 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 21,
+      "days_on_market": 22,
       "price_per_sqft": 229
+    },
+    {
+      "address": "229 Belknap Dr #C",
+      "city": "Pembroke",
+      "state": "NH",
+      "zip": "03275",
+      "list_price": 385000,
+      "beds": 2,
+      "baths": 3,
+      "sqft": 1551,
+      "year_built": 2006,
+      "property_type": "Condo",
+      "lot_acres": null,
+      "lot_sqft": null,
+      "lat": 43.141519,
+      "lon": -71.44779,
+      "source_url": "https://www.movoto.com/suncook-nh/229-belknap-dr-c-suncook-nh-03275/pid_jovlyf4nih/",
+      "source": "movoto",
+      "photo_url": "https://pi.movoto.com/p/890/5118370_0_MM6bNV_p.webp",
+      "mls_number": "5118370",
+      "status": "PENDING",
+      "postal_city": "Pembroke",
+      "town": "Pembroke",
+      "days_on_market": 21,
+      "price_per_sqft": null
     },
     {
       "address": "511 Pembroke St",
@@ -874,7 +1224,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 6,
+      "days_on_market": 7,
       "price_per_sqft": 130
     },
     {
@@ -899,7 +1249,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 28,
+      "days_on_market": 29,
       "price_per_sqft": 295
     },
     {
@@ -924,8 +1274,58 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 92,
+      "days_on_market": 93,
       "price_per_sqft": 223
+    },
+    {
+      "address": "382 Rowe Ave",
+      "city": "Pembroke",
+      "state": "NH",
+      "zip": "03275",
+      "list_price": 290000,
+      "beds": 3,
+      "baths": 2,
+      "sqft": 1260,
+      "year_built": 1955,
+      "property_type": "Single Family",
+      "lot_acres": 0.29,
+      "lot_sqft": 12632,
+      "lat": 43.158965,
+      "lon": -71.465812,
+      "source_url": "https://www.movoto.com/suncook-nh/382-rowe-ave-suncook-nh-03275/pid_nowlyf4nih/",
+      "source": "movoto",
+      "photo_url": "https://pi.movoto.com/p/890/5119424_0_VeiFJY_p.webp",
+      "mls_number": "5119424",
+      "status": "PENDING",
+      "postal_city": "Pembroke",
+      "town": "Pembroke",
+      "days_on_market": 7,
+      "price_per_sqft": null
+    },
+    {
+      "address": "549 N Pembroke Rd",
+      "city": "Pembroke",
+      "state": "NH",
+      "zip": "03275",
+      "list_price": 249900,
+      "beds": 1,
+      "baths": 1,
+      "sqft": 770,
+      "year_built": 1969,
+      "property_type": "Single Family",
+      "lot_acres": 0.4,
+      "lot_sqft": 17424,
+      "lat": 43.209219,
+      "lon": -71.431454,
+      "source_url": "https://www.movoto.com/suncook-nh/549-n-pembroke-rd-suncook-nh-03275/pid_gsslyf4nih/",
+      "source": "movoto",
+      "photo_url": "https://pi.movoto.com/p/890/5117962_0_vjnURj_p.webp",
+      "mls_number": "5117962",
+      "status": "PENDING",
+      "postal_city": "Pembroke",
+      "town": "Pembroke",
+      "days_on_market": 26,
+      "price_per_sqft": null
     },
     {
       "address": "178 Buck St",
@@ -949,7 +1349,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 22,
+      "days_on_market": 23,
       "price_per_sqft": null
     }
   ],
@@ -961,18 +1361,18 @@
       "redfin": {
         "status": 200,
         "requests": 3,
-        "raw_homes": 51,
-        "photos_matched": 51
+        "raw_homes": 52,
+        "photos_matched": 52
       },
       "movoto": {
-        "status": 0,
-        "raw_listings": 0
+        "status": 200,
+        "raw_listings": 35
       },
       "town_filter": {
         "method": "osm_boundary",
         "outside_boundary": 12,
         "no_coordinates": 0,
-        "kept": 38
+        "kept": 54
       }
     }
   }
