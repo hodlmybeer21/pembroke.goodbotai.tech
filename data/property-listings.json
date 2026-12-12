@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T10:30:25.130795+00:00",
+ "generated_at": "2026-12-12T10:30:38.584010+00:00",
  "source": "Current active listings (Redfin / Movoto) matched to Town of Pembroke property records",
  "count": 4,
  "below_assessment_count": 0,
@@ -129,8 +129,8 @@
    "match_miles": 0.014
   }
  ],
- "total_count": 53,
- "unmatched_count": 49,
+ "total_count": 52,
+ "unmatched_count": 48,
  "unmatched_listings": [
   {
    "address": "311 Academy Rd",
@@ -267,7 +267,7 @@
    "beds": 3,
    "baths": 2.0,
    "sqft": 1857,
-   "property_type": "Condo",
+   "property_type": "Single Family",
    "source_url": "https://www.redfin.com/NH/Pembroke/441-Blane-Cir-03275/unit-12/home/194773625",
    "source": "movoto",
    "no_assessment_reason": "condo_unit"
@@ -379,7 +379,7 @@
    "beds": 3,
    "baths": 2.5,
    "sqft": 2175,
-   "property_type": "Condo",
+   "property_type": "Single Family",
    "source_url": "https://www.redfin.com/NH/Pembroke/416-Blane-Cir-03275/home/184054797",
    "source": "redfin",
    "no_assessment_reason": "no_parcel"
@@ -467,20 +467,6 @@
    "source_url": "https://www.redfin.com/NH/Suncook/Suncook/The-Newbury/home/193358078",
    "source": "redfin",
    "no_assessment_reason": "new_construction"
-  },
-  {
-   "address": "480 Woodlawn Ridge Rd",
-   "city": "Pembroke",
-   "state": "NH",
-   "zip": "03275",
-   "list_price": 714900,
-   "beds": 4,
-   "baths": 3.0,
-   "sqft": 3008,
-   "property_type": "Single Family",
-   "source_url": "https://www.redfin.com/NH/Pembroke/480-Woodlawn-Ridge-Rd-03275/home/88235989",
-   "source": "redfin",
-   "no_assessment_reason": "no_parcel"
   },
   {
    "address": "The Dublin Plan",

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-11T10:30:25+00:00",
-  "count": 54,
+  "generated_at": "2026-12-12T10:30:37+00:00",
+  "count": 53,
   "listings": [
     {
       "address": "311 Academy Rd",
@@ -24,7 +24,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 58,
+      "days_on_market": 59,
       "price_per_sqft": 272
     },
     {
@@ -49,7 +49,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 121,
+      "days_on_market": 122,
       "price_per_sqft": 809
     },
     {
@@ -74,7 +74,7 @@
       "status": "PENDING",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 43,
+      "days_on_market": 44,
       "price_per_sqft": null
     },
     {
@@ -99,7 +99,7 @@
       "status": "PENDING",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 175,
+      "days_on_market": 176,
       "price_per_sqft": null
     },
     {
@@ -124,7 +124,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 50,
+      "days_on_market": 51,
       "price_per_sqft": 461
     },
     {
@@ -149,7 +149,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 773,
+      "days_on_market": 774,
       "price_per_sqft": 377
     },
     {
@@ -174,7 +174,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 773,
+      "days_on_market": 774,
       "price_per_sqft": 412
     },
     {
@@ -199,7 +199,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 266,
+      "days_on_market": 267,
       "price_per_sqft": 354
     },
     {
@@ -224,7 +224,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 82,
+      "days_on_market": 83,
       "price_per_sqft": 245
     },
     {
@@ -249,7 +249,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 59,
+      "days_on_market": 60,
       "price_per_sqft": 357
     },
     {
@@ -262,19 +262,19 @@
       "baths": 2.0,
       "sqft": 1857,
       "year_built": 2025,
-      "property_type": "Condo",
+      "property_type": "Single Family",
       "lot_acres": null,
       "lot_sqft": 0,
       "lat": 43.1658937,
       "lon": -71.4486939,
       "source_url": "https://www.redfin.com/NH/Pembroke/441-Blane-Cir-03275/unit-12/home/194773625",
       "source": "movoto",
-      "photo_url": "https://ssl.cdn-redfin.com/photo/154/islphoto/696/genIslnoResize.5102696_0.webp",
-      "mls_number": "5102696",
+      "photo_url": "https://ssl.cdn-redfin.com/photo/154/islphoto/698/genIslnoResize.5102698_0.webp",
+      "mls_number": "5102698",
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 133,
+      "days_on_market": 134,
       "price_per_sqft": 418
     },
     {
@@ -299,7 +299,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 773,
+      "days_on_market": 774,
       "price_per_sqft": 349
     },
     {
@@ -324,7 +324,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 773,
+      "days_on_market": 774,
       "price_per_sqft": 351
     },
     {
@@ -349,7 +349,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 266,
+      "days_on_market": 267,
       "price_per_sqft": 395
     },
     {
@@ -374,7 +374,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 773,
+      "days_on_market": 774,
       "price_per_sqft": 394
     },
     {
@@ -399,7 +399,7 @@
       "status": "PENDING",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 65,
+      "days_on_market": 66,
       "price_per_sqft": null
     },
     {
@@ -424,7 +424,7 @@
       "status": "ACTIVE",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 73,
+      "days_on_market": 74,
       "price_per_sqft": null
     },
     {
@@ -449,7 +449,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 74,
+      "days_on_market": 75,
       "price_per_sqft": null
     },
     {
@@ -462,7 +462,7 @@
       "baths": 2.5,
       "sqft": 2175,
       "year_built": 2024,
-      "property_type": "Condo",
+      "property_type": "Single Family",
       "lot_acres": 1.18,
       "lot_sqft": 51400,
       "lat": 43.160243,
@@ -474,7 +474,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 2,
+      "days_on_market": 3,
       "price_per_sqft": 345
     },
     {
@@ -499,7 +499,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 266,
+      "days_on_market": 267,
       "price_per_sqft": 397
     },
     {
@@ -524,7 +524,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 773,
+      "days_on_market": 774,
       "price_per_sqft": 357
     },
     {
@@ -549,7 +549,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 773,
+      "days_on_market": 774,
       "price_per_sqft": 398
     },
     {
@@ -574,7 +574,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 50,
+      "days_on_market": 51,
       "price_per_sqft": 401
     },
     {
@@ -599,7 +599,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 50,
+      "days_on_market": 51,
       "price_per_sqft": 317
     },
     {
@@ -624,33 +624,8 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 773,
+      "days_on_market": 774,
       "price_per_sqft": 409
-    },
-    {
-      "address": "480 Woodlawn Ridge Rd",
-      "city": "Pembroke",
-      "state": "NH",
-      "zip": "03275",
-      "list_price": 714900,
-      "beds": 4,
-      "baths": 3.0,
-      "sqft": 3008,
-      "year_built": 1968,
-      "property_type": "Single Family",
-      "lot_acres": 0.77,
-      "lot_sqft": 33541,
-      "lat": 43.1643324,
-      "lon": -71.4852976,
-      "source_url": "https://www.redfin.com/NH/Pembroke/480-Woodlawn-Ridge-Rd-03275/home/88235989",
-      "source": "redfin",
-      "photo_url": "https://ssl.cdn-redfin.com/photo/154/islphoto/590/genIslnoResize.5098590_6.webp",
-      "mls_number": "5098590",
-      "status": "Active",
-      "postal_city": "Pembroke",
-      "town": "Pembroke",
-      "days_on_market": 156,
-      "price_per_sqft": 238
     },
     {
       "address": "The Dublin Plan",
@@ -674,7 +649,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 773,
+      "days_on_market": 774,
       "price_per_sqft": 432
     },
     {
@@ -699,7 +674,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 773,
+      "days_on_market": 774,
       "price_per_sqft": 453
     },
     {
@@ -724,7 +699,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 773,
+      "days_on_market": 774,
       "price_per_sqft": 402
     },
     {
@@ -749,7 +724,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 773,
+      "days_on_market": 774,
       "price_per_sqft": 455
     },
     {
@@ -774,7 +749,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 773,
+      "days_on_market": 774,
       "price_per_sqft": 450
     },
     {
@@ -799,7 +774,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 53,
+      "days_on_market": 54,
       "price_per_sqft": 227
     },
     {
@@ -824,7 +799,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 60,
+      "days_on_market": 61,
       "price_per_sqft": 295
     },
     {
@@ -849,7 +824,7 @@
       "status": "ACTIVE",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 0,
+      "days_on_market": 1,
       "price_per_sqft": null
     },
     {
@@ -874,7 +849,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 1,
+      "days_on_market": 2,
       "price_per_sqft": 156
     },
     {
@@ -899,7 +874,7 @@
       "status": "PENDING",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 107,
+      "days_on_market": 108,
       "price_per_sqft": null
     },
     {
@@ -924,7 +899,7 @@
       "status": "PENDING",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 31,
+      "days_on_market": 32,
       "price_per_sqft": null
     },
     {
@@ -949,7 +924,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 61,
+      "days_on_market": 62,
       "price_per_sqft": 253
     },
     {
@@ -974,7 +949,7 @@
       "status": "PENDING",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 36,
+      "days_on_market": 37,
       "price_per_sqft": null
     },
     {
@@ -999,7 +974,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 43,
+      "days_on_market": 44,
       "price_per_sqft": 178
     },
     {
@@ -1024,7 +999,7 @@
       "status": "PENDING",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 49,
+      "days_on_market": 50,
       "price_per_sqft": null
     },
     {
@@ -1049,7 +1024,7 @@
       "status": "ACTIVE",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 535,
+      "days_on_market": 536,
       "price_per_sqft": null
     },
     {
@@ -1074,7 +1049,7 @@
       "status": "Active",
       "postal_city": "Allenstown",
       "town": "Pembroke",
-      "days_on_market": 527,
+      "days_on_market": 528,
       "price_per_sqft": null
     },
     {
@@ -1099,7 +1074,7 @@
       "status": "PENDING",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 30,
+      "days_on_market": 31,
       "price_per_sqft": null
     },
     {
@@ -1124,7 +1099,7 @@
       "status": "PENDING",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 58,
+      "days_on_market": 59,
       "price_per_sqft": null
     },
     {
@@ -1149,7 +1124,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 26,
+      "days_on_market": 27,
       "price_per_sqft": 257
     },
     {
@@ -1174,7 +1149,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 22,
+      "days_on_market": 23,
       "price_per_sqft": 229
     },
     {
@@ -1199,7 +1174,7 @@
       "status": "PENDING",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 21,
+      "days_on_market": 22,
       "price_per_sqft": null
     },
     {
@@ -1224,7 +1199,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 7,
+      "days_on_market": 8,
       "price_per_sqft": 130
     },
     {
@@ -1249,7 +1224,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 29,
+      "days_on_market": 30,
       "price_per_sqft": 295
     },
     {
@@ -1274,7 +1249,7 @@
       "status": "Active",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 93,
+      "days_on_market": 94,
       "price_per_sqft": 223
     },
     {
@@ -1299,7 +1274,7 @@
       "status": "PENDING",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 7,
+      "days_on_market": 8,
       "price_per_sqft": null
     },
     {
@@ -1324,7 +1299,7 @@
       "status": "PENDING",
       "postal_city": "Pembroke",
       "town": "Pembroke",
-      "days_on_market": 26,
+      "days_on_market": 27,
       "price_per_sqft": null
     },
     {
@@ -1349,7 +1324,7 @@
       "status": "Active",
       "postal_city": "Suncook",
       "town": "Pembroke",
-      "days_on_market": 23,
+      "days_on_market": 24,
       "price_per_sqft": null
     }
   ],
@@ -1361,18 +1336,18 @@
       "redfin": {
         "status": 200,
         "requests": 3,
-        "raw_homes": 52,
-        "photos_matched": 52
+        "raw_homes": 51,
+        "photos_matched": 51
       },
       "movoto": {
         "status": 200,
-        "raw_listings": 35
+        "raw_listings": 34
       },
       "town_filter": {
         "method": "osm_boundary",
         "outside_boundary": 12,
         "no_coordinates": 0,
-        "kept": 54
+        "kept": 53
       }
     }
   }
