@@ -1,19 +1,10 @@
-// app/calendar/page.tsx — what's coming up, and when each body last met.
-//
-// Built from two committed files:
-//   data/calendar.json  - upcoming meetings scraped from the town's own
-//                         calendar (the iCal endpoints are dead)
-//   data/archive-index.json - the meeting archive, used to show each
-//                         body's regular pattern and its last meeting
-//
-// The town only publishes forward dates for the Select Board and the
-// Planning Board, so the other bodies are shown with the pattern the
-// minutes reveal, clearly labelled as a pattern rather than a schedule.
-
-import { formatEt } from "@/lib/dates";
+import { formatEt, toIsoDate } from "@/lib/dates";
+import { meetingHistory } from "@/lib/calendar-history";
+import { loadGovernanceSummary } from "@/lib/governance";
 import Link from "next/link";
 import {
   loadCalendar,
+  loadArchiveIndex,
   loadMeetingPatterns,
   type CalendarEvent,
 } from "@/lib/town-data";
@@ -54,6 +45,16 @@ export default function CalendarPage() {
   const calendar = loadCalendar();
   const patterns = loadMeetingPatterns();
   const meetings = calendar?.meetings ?? [];
+
+  const history = [
+    ...(loadGovernanceSummary()?.motions ?? []).map(m => ({
+      ...m, doc_type: "Minutes",
+      summary: `Motion: ${m.subject}${m.outcome ? ` (${m.outcome})` : ""}`,
+    })),
+    ...(loadArchiveIndex()?.months ?? []).flatMap(month => month.entries.map(doc => ({
+      ...doc, date: toIsoDate(doc.meeting_date) ?? "",
+    }))),
+  ];
 
   // Group confirmed meetings by month.
   const byMonth = new Map<string, CalendarEvent[]>();
@@ -99,8 +100,7 @@ export default function CalendarPage() {
         >
           town&rsquo;s calendar
         </a>
-        . Where a meeting is coming up, you can jump to what that body
-        decided last time.
+        . Earlier records are the latest we have for each board, not necessarily its most recent meeting.
       </p>
 
       {meetings.length === 0 ? (
@@ -125,7 +125,9 @@ export default function CalendarPage() {
                 {month}
               </h2>
               <ul className="mt-3 space-y-3">
-                {items.map((e, i) => (
+                {items.map((e, i) => {
+                  const prior = meetingHistory(e.title, e.date, history);
+                  return (
                   <li
                     key={`${e.date}-${i}`}
                     className="rounded-lg border border-stone-200 bg-white p-4"
@@ -150,22 +152,20 @@ export default function CalendarPage() {
                       >
                         Town calendar details →
                       </a>
-                      {e.last_minutes_url && e.last_meeting && (
-                        <span className="text-stone-600">
-                          Last met {fmtShort(e.last_meeting)} —{" "}
-                          <Link
-                            href={`/archive?committee=${encodeURIComponent(
-                              e.title.replace(/\s*meetings?\s*$/i, "")
-                            )}`}
-                            className="underline"
-                          >
-                            see what they decided
-                          </Link>
-                        </span>
+                      {prior ? (
+                        <div className="basis-full text-stone-700">
+                          <a className="underline" href={prior.url}>
+                            {prior.label} · {fmtShort(prior.date)}
+                          </a>
+                          {prior.summary && <p className="mt-1 line-clamp-3">{prior.summary}</p>}
+                        </div>
+                      ) : (
+                        <span className="text-stone-600">No earlier record available here for this body.</span>
                       )}
                     </div>
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             </section>
           ))}

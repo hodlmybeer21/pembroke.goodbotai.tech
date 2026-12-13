@@ -1,11 +1,9 @@
-// app/page.tsx — the front door.
-//
-// Design intent: a resident should land here and immediately see that
-// this site knows what the town is doing, then be pulled toward the two
-// things that make it different from the town's own website — how the
-// town decides, and what a home is actually worth. The utility pages
-// (trash day, report an issue) stay one tap away but subordinate.
-
+import { MyPembroke } from "@/components/MyPembroke";
+import { ResidentWeek } from "@/components/ResidentWeek";
+import { householdDecisions, publicHomes } from "@/lib/resident";
+import routes from "@/data/trash-routes.json";
+import streets from "@/data/streets.json";
+import styles from "@/components/Resident.module.css";
 import { fetchAgendaCenter, loadOcrExport, findSummary } from "@/lib/agenda-center";
 import { buildBrief } from "@/lib/brief";
 import { Brief } from "@/components/Brief";
@@ -19,14 +17,13 @@ import {
   loadCalendarEvents,
   dedupeByDateTitle,
   filterHorizon,
-  loadUpcomingMeetings,
   loadCalendar,
   type LegacyCalendarEvent,
 } from "@/lib/town-data";
 import { formatEt } from "@/lib/dates";
 import { loadGovernanceSummary } from "@/lib/governance";
 import { NhTaxHeatMap } from "@/components/NhTaxHeatMap";
-import { loadPropertyValues } from "@/lib/property-values";
+import { loadPropertyValues, loadPropertyListings } from "@/lib/property-values";
 import { readFileSync, existsSync } from "fs";
 import { join } from "path";
 
@@ -37,7 +34,7 @@ export const metadata = {
   openGraph: {
     title: "Pembroke, NH — town brief",
     description:
-      "Pembroke's town government, in plain English. Meetings, agendas, trash day, who to call. Refreshed every hour.",
+      "Pembroke's town government, in plain English. Meetings, agendas, trash day, who to call. Check the dates on each source.",
     url: "/",
     siteName: "Pembroke, NH — town brief",
     type: "website",
@@ -62,7 +59,7 @@ export default async function HomePage() {
     Promise.resolve(loadGovernanceSummary()),
     Promise.resolve(loadPropertyValues()),
     Promise.resolve(
-      readJson<{ tax_rate: number; tax_bill: { median: number | null } }>(
+      readJson<{ tax_rate_history: Record<string, number>; tax_bill: { median: number | null } }>(
         "property-trends.json"
       )
     ),
@@ -76,7 +73,7 @@ export default async function HomePage() {
 
   const brief = buildBrief(dedupedEvents, docs, { now });
 
-  const items = [...brief.thisWeek, ...brief.later].map((it) => ({
+  const items = [...brief.thisWeek, ...brief.later].filter(it => it.when >= now).map((it) => ({
     kind: it.kind,
     committee: it.committee,
     title: it.title,
@@ -85,20 +82,13 @@ export default async function HomePage() {
     url: it.url,
   }));
 
-  const lastRefresh = brief.generatedAt;
-  const calendarAsOf = loadCalendar()?.generated_at ?? null;
+  const calendar = loadCalendar();
   const ocr = loadOcrExport();
-
-  // The next meeting the town has published.
-  const next = loadUpcomingMeetings(1)[0];
-
-  // Live numbers for the two feature panels.
-  const decisions = governance?.totals.motions ?? 0;
-  const issues = governance?.totals.issues ?? 0;
-  const dissents = governance?.totals.contested ?? 0;
-  const sales = values?.sales?.length ?? 0;
-  const taxRate = trends?.tax_rate ?? 21.84;
-  const medianBill = trends?.tax_bill?.median ?? null;
+  const listings = loadPropertyListings();
+  const homes = publicHomes(values?.sales ?? [], listings?.listings ?? []);
+  const decisions = householdDecisions(governance?.motions ?? [], streets.streets);
+  const snapshot = (date?: string | null) => formatEt(date, { dateOnly: true }) || "unavailable";
+  const median = trends?.tax_bill?.median;
 
   // Read the user's persona (signed in only) so the impact sections
   // surface in the order that matters most to them.
@@ -134,158 +124,53 @@ export default async function HomePage() {
   const tagOrder: ImpactTag[] | undefined = persona?.primaryTags as ImpactTag[] | undefined;
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8 pb-24 md:pb-10">
-      {/* ---------------------------------------------------------- hero */}
-      <section className="mb-10">
-        <p className="text-xs uppercase tracking-widest text-stone-500">
-          Pembroke, New Hampshire
-        </p>
-        <h1 className="mt-2 max-w-2xl font-serif text-3xl leading-tight text-stone-900 sm:text-4xl">
-          Pembroke&rsquo;s town government, in plain English.
-        </h1>
-        <p className="mt-3 max-w-2xl text-stone-700">
-          Every meeting the town has scheduled, every decision it has
-          actually made, and what the numbers say about your house — read
-          straight out of the town&rsquo;s own records.
-        </p>
-
-        {/* live facts - the proof that this site is alive */}
-        <dl className="mt-6 grid gap-3 sm:grid-cols-3">
-          <LiveFact
-            label="Next meeting"
-            value={
-              next
-                ? `${next.when.toLocaleDateString("en-US", {
-                    timeZone: "America/New_York",
-                    weekday: "short",
-                    month: "short",
-                    day: "numeric",
-                  })}${next.time ? `, ${next.time}` : ""}`
-                : "Nothing published"
-            }
-            sub={next ? next.title : "Check the town's calendar"}
-            href="/calendar"
-          />
-          <LiveFact
-            label="Decisions read from the minutes"
-            value={String(decisions)}
-            sub={
-              dissents > 0
-                ? `${issues} issues · ${dissents} vote${dissents === 1 ? "" : "s"} where someone dissented`
-                : `${issues} distinct issues`
-            }
-            href="/decisions"
-          />
-          <LiveFact
-            label="What a home costs in tax"
-            value={`$${taxRate.toFixed(2)}`}
-            sub={
-              medianBill
-                ? `per $1,000 assessed · median bill $${Math.round(medianBill).toLocaleString()}`
-                : "per $1,000 of assessed value"
-            }
-            href="/property-values"
-          />
-        </dl>
-      </section>
-
-      {/* ------------------------------------------------- the two flagships */}
-      <section className="mb-12 grid gap-4 sm:grid-cols-2">
-        <FeatureCard
-          href="/decisions"
-          eyebrow="Read the record"
-          title="How the town decides"
-          body="Two years of meeting minutes read straight through. Which issues the town keeps coming back to, which way each one leaned, who moved what, and the votes where anyone dissented."
-          facts={[
-            `${decisions} decisions`,
-            `${issues} issues`,
-            dissents > 0
-              ? `${dissents} recorded dissents`
-              : "every vote linked to its source",
-          ]}
-        />
-        <FeatureCard
-          href="/property-values"
-          eyebrow="Know the numbers"
-          title="What your home is worth"
-          body="Every recent sale next to the town’s assessed value, on a map and in a table — with the annual tax bill it implies, and where the market actually is."
-          facts={[
-            `${sales} recent sales`,
-            `$${taxRate.toFixed(2)} per $1,000 tax rate`,
-            medianBill
-              ? `median bill $${Math.round(medianBill).toLocaleString()}`
-              : "map + table",
-          ]}
-        />
-      </section>
-
-      {/* --------------------------------------------------- the tax map */}
-      <section className="mb-12 border-t border-stone-200 pt-10">
-        <div className="mb-1 text-xs uppercase tracking-widest text-stone-500">
-          Compare
+    <div className={styles.home}>
+      <div className={styles.lead}>
+        <ResidentWeek calendar={calendar} now={now} />
+        <div className={styles.local}>
+          <MyPembroke homes={homes} decisions={decisions} rates={trends?.tax_rate_history ?? {}} />
+          <details className={styles.sources}>
+            <summary>Data coverage &amp; dates</summary>
+            <p>Only homes with a recorded sale or a matched listing appear here. Regular routes can change for holidays.</p>
+            <ul>
+              <li>AxisGIS sales snapshot: {snapshot(values?.generated_at)}</li>
+              <li>Matched listings: {snapshot(listings?.generated_at)}</li>
+              <li>Trash routes: {snapshot(routes.generated_at)}</li>
+              <li>Minutes through: {governance?.source_span.end || "unavailable"}</li>
+            </ul>
+            <Link href="/status">View source status →</Link>
+          </details>
         </div>
-        <h2 className="font-serif text-2xl font-semibold text-stone-900">
-          How Pembroke&rsquo;s tax rate stacks up
-        </h2>
-        <p className="mt-2 max-w-2xl text-stone-700">
-          Every New Hampshire town, shaded by the tax rate the state sets
-          on each $1,000 of assessed value. Zoom in to compare Pembroke
-          with its neighbours, or flip the shading to see whether a
-          town&rsquo;s rate is driven by schools or by town services.
-        </p>
-        <div className="mt-5">
-          <NhTaxHeatMap />
-        </div>
-      </section>
+      </div>
 
-      {/* ------------------------------------------------------ quick access */}
-      <nav aria-label="Quick access" className="mb-12">
-        <h2 className="mb-3 font-serif text-sm uppercase tracking-wider text-stone-500">
-          Get something done
-        </h2>
-        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-          <QuickCard href="/trash" title="Trash day" body="Your pickup day" />
-          <QuickCard href="/report" title="Report an issue" body="Who to call" />
-          <QuickCard href="/officials" title="Officials" body="Who represents you" />
-          <QuickCard href="/participate" title="Take part" body="Speak at a meeting" />
-          <QuickCard href="/welcome" title="New here?" body="Moving in checklist" />
-        </ul>
+      <nav className={styles.services} aria-label="Resident services">
+        {[
+          ["/trash", "Trash day"], ["/report", "Report an issue"], ["/officials", "Find an official"],
+          ["/participate", "Speak at a meeting"], ["/welcome", "Moving here"], ["/schools", "Schools"],
+        ].map(([href, title]) => <Link key={href} href={href}>{title}<span aria-hidden="true">→</span></Link>)}
       </nav>
 
-      {/* -------------------------------------------------------- this week */}
-      {items.length === 0 ? (
-        <p className="mb-12 text-stone-600">
-          Nothing on the town calendar in the next 90 days.{" "}
-          <Link href="/calendar" className="underline">
-            See the calendar
-          </Link>{" "}
-          or{" "}
-          <Link href="/agendas" className="underline">
-            browse the agenda archive
+      <section className={styles.records} aria-labelledby="records-heading">
+        <h2 id="records-heading">From the town records</h2>
+        <div>
+          <Link href="/decisions">
+            <strong>How the town decides →</strong>
+            <p>Trace votes, spending and dissent back to the minutes.</p>
+            <small>{governance ? `${governance.totals.motions} motions · ${governance.totals.issues} issues · ${governance.totals.contested} contested votes` : "Decisions unavailable"}</small>
           </Link>
-          .
-        </p>
-      ) : (
-        <section className="mb-12">
-          {/* Brief renders its own "This week" / "Later" headings. */}
-          <Brief
-            items={items}
-            weekEnd={brief.weekEnd}
-            laterCap={brief.laterCap}
-            generatedAt={brief.generatedAt}
-            tagOrder={tagOrder}
-          />
-          {calendarAsOf && (
-            <p className="mt-3 text-xs text-stone-500">
-              Town calendar data as of {formatEt(calendarAsOf)}
-            </p>
-          )}
-        </section>
-      )}
+          <Link href="/property-values">
+            <strong>Home sales &amp; assessments →</strong>
+            <p>Compare sale prices with town assessments on a map.</p>
+            <small>{values ? `${values.sales.length} sales` : "Sales unavailable"}{median ? ` · $${Math.round(median).toLocaleString("en-US")} median estimated tax` : ""}</small>
+          </Link>
+        </div>
+      </section>
 
-      {/* Persona onboarding — shown when the user is signed in but has
-          never picked a persona. Mounts as a client component that
-          opens the picker on first visit. */}
+      {items.length > 0 && <details className={styles.topics} open={hasPersona}>
+        <summary>Upcoming events by topic</summary>
+        <Brief items={items} weekEnd={brief.weekEnd} laterCap={brief.laterCap}
+          generatedAt={brief.generatedAt} tagOrder={tagOrder} />
+      </details>}
       {userId && <PersonaOnboardingGate hasPersona={hasPersona} />}
 
       {/* ---------------------------------------------------- newest postings */}
@@ -293,7 +178,7 @@ export default async function HomePage() {
         <section className="mt-12 border-t border-stone-200 pt-8">
           <div className="mb-4 flex items-baseline justify-between gap-3">
             <h2 className="font-serif text-sm uppercase tracking-wider text-stone-500">
-              Newest postings
+              Agenda Center documents
             </h2>
             <Link href="/agendas" className="text-xs text-stone-500 underline">
               Every agenda and minute →
@@ -310,7 +195,7 @@ export default async function HomePage() {
                   <div className="flex items-baseline gap-2 text-xs text-stone-500">
                     <time>
                       {d.when.toLocaleDateString("en-US", {
-                        month: "short",
+                        timeZone: "UTC", year: "numeric", month: "short",
                         day: "numeric",
                       })}
                     </time>
@@ -342,13 +227,13 @@ export default async function HomePage() {
         </section>
       )}
 
-      <p className="mt-12 text-xs text-stone-500">
-        Page refreshed {formatEt(lastRefresh)} · every hour from{" "}
-        <a href="https://www.pembroke-nh.com" className="underline">
-          pembroke-nh.com
-        </a>
-      </p>
-    </main>
+      <section className="mt-10 border-t border-stone-200 pt-8">
+        <h2 className="font-serif text-2xl font-semibold">How Pembroke’s tax rate compares</h2>
+        <p className="mb-5 mt-2 text-stone-700">Explore rates per $1,000 of assessed value across New Hampshire, or read{" "}
+          <Link className="underline" href="/taxes/history">Pembroke’s tax history</Link>.</p>
+        <NhTaxHeatMap />
+      </section>
+    </div>
   );
 }
 
@@ -400,90 +285,4 @@ function collapseDayRuns(events: LegacyCalendarEvent[]): LegacyCalendarEvent[] {
     flush();
   }
   return out.sort((a, b) => a.start.getTime() - b.start.getTime());
-}
-
-function LiveFact({
-  label,
-  value,
-  sub,
-  href,
-}: {
-  label: string;
-  value: string;
-  sub: string;
-  href: string;
-}) {
-  return (
-    <Link
-      href={href}
-      className="group rounded-lg border border-stone-200 bg-white p-4 transition-colors hover:border-stone-400"
-    >
-      <dt className="text-[11px] uppercase tracking-wide text-stone-500">
-        {label}
-      </dt>
-      <dd className="mt-1 font-serif text-xl font-semibold text-stone-900">
-        {value}
-      </dd>
-      <dd className="mt-0.5 text-xs text-stone-600">{sub}</dd>
-    </Link>
-  );
-}
-
-function FeatureCard({
-  href,
-  eyebrow,
-  title,
-  body,
-  facts,
-}: {
-  href: string;
-  eyebrow: string;
-  title: string;
-  body: string;
-  facts: string[];
-}) {
-  return (
-    <Link
-      href={href}
-      className="group flex flex-col rounded-xl border border-stone-300 bg-white p-5 transition-colors hover:border-stone-500"
-    >
-      <span className="text-[11px] uppercase tracking-widest text-stone-500">
-        {eyebrow}
-      </span>
-      <h2 className="mt-1.5 font-serif text-xl font-semibold text-stone-900">
-        {title} →
-      </h2>
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-stone-700">
-        {body}
-      </p>
-      <ul className="mt-4 flex flex-wrap gap-1.5">
-        {facts.map((f) => (
-          <li
-            key={f}
-            className="rounded-full border border-stone-200 bg-stone-50 px-2 py-0.5 text-[11px] text-stone-700"
-          >
-            {f}
-          </li>
-        ))}
-      </ul>
-    </Link>
-  );
-}
-
-function QuickCard({ href, title, body }: { href: string; title: string; body: string }) {
-  return (
-    <li>
-      <Link
-        href={href}
-        className="block surface p-3 h-full hover:border-brand-500 transition-colors"
-      >
-        <div className="font-serif text-sm font-semibold text-stone-900">
-          {title} →
-        </div>
-        <div className="mt-0.5 text-xs leading-relaxed text-stone-600">
-          {body}
-        </div>
-      </Link>
-    </li>
-  );
 }

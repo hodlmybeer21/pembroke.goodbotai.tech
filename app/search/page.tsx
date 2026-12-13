@@ -24,7 +24,8 @@ export const metadata = {
   },
 };
 
-export default function SearchPage({ searchParams }: { searchParams: { q?: string } }) {
+export default async function SearchPage({ searchParams: query }: { searchParams: Promise<{ q?: string }> }) {
+  const searchParams = await query;
   const q = (searchParams.q ?? "").toString();
   const tax = loadTaxHistory();
   const span =

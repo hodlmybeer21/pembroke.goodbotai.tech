@@ -72,7 +72,10 @@ export interface JobHeartbeat {
 
 function readJson(rel: string): Record<string, unknown> | null {
   try {
-    const p = join(process.cwd(), rel);
+    if (!/^(?:public\/)?data\/[\w-]+\.json$/.test(rel)) return null;
+    const p = rel.startsWith('public/')
+      ? join(process.cwd(), 'public', 'data', rel.slice('public/data/'.length))
+      : join(process.cwd(), 'data', rel.slice('data/'.length));
     if (!existsSync(p)) return null;
     return JSON.parse(readFileSync(p, "utf8")) as Record<string, unknown>;
   } catch {

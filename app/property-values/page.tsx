@@ -6,6 +6,7 @@
 // Tyler noticed that some homes were selling under the town's appraised
 // value; this page lets anyone check that for themselves.
 
+import { bucket, saleRange } from "@/lib/property-comparison";
 import { loadPropertyListings, loadPropertyTrends, loadPropertyValues, loadRawListingCount } from "@/lib/property-values";
 import { estimatesByAddress, loadPropertyEstimates } from "@/lib/property-estimates";
 import { PropertyValueTable } from "@/components/PropertyValueTable";
@@ -61,13 +62,13 @@ export default function PropertyValuesPage() {
   }
 
   const market = data.sales.filter((s) => s.market_sale);
-  const below = market.filter((s) => s.below_assessment);
+  const below = market.filter((s) => bucket(s.sale_price, s.assessed) === "below");
   const ratios = market
     .map((s) => s.sale_price / s.assessed)
     .sort((a, b) => a - b);
   const medianRatio = ratios.length ? ratios[Math.floor(ratios.length / 2)] : null;
   const biggest = below.length
-    ? [...below].sort((a, b) => (a.pct_of_assessed ?? 0) - (b.pct_of_assessed ?? 0))[0]
+    ? [...below].sort((a, b) => a.sale_price / a.assessed - b.sale_price / b.assessed)[0]
     : null;
 
   return (
@@ -77,7 +78,7 @@ export default function PropertyValuesPage() {
           Home sales vs. town assessed value
         </h1>
         <p className="mt-2 max-w-2xl text-stone-600">
-          {data.sales.length} recent Pembroke home sales, each next to the assessed value the town
+          {data.sales.length} Pembroke home sales ({saleRange(data.sales)}), each next to the assessed value the town
           bills property tax against. Tap any row to find it on the map.
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -92,10 +93,9 @@ export default function PropertyValuesPage() {
       {/* The headline finding, stated plainly. */}
       <div className="mb-6 rounded-lg border border-stone-300 bg-white p-4">
         <p className="text-sm leading-relaxed text-stone-700">
-          Of the <strong>{market.length}</strong> arm&apos;s-length sales in the last{" "}
-          {data.years_shown} years,{" "}
+          Of the <strong>{market.length}</strong> arm&apos;s-length sales ({saleRange(market)}),{" "}
           <strong className={below.length ? "text-red-700" : "text-green-700"}>
-            {below.length} sold for less than the town&apos;s assessed value
+            {below.length} sold more than 10% below the town&apos;s assessed value
           </strong>
           {medianRatio !== null && (
             <>
@@ -108,7 +108,7 @@ export default function PropertyValuesPage() {
           <p className="mt-2 text-sm leading-relaxed text-stone-700">
             The furthest under was <strong>{biggest.address}</strong> — sold for{" "}
             {money(biggest.sale_price)} on {fmtDate(biggest.sale_date)} against an assessed value of{" "}
-            {money(biggest.assessed)}, {Math.abs(biggest.pct_of_assessed ?? 0).toFixed(0)}% lower.
+            {money(biggest.assessed)}, {((1 - biggest.sale_price / biggest.assessed) * 100).toFixed(1)}% lower.
           </p>
         )}
       </div>

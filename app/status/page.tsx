@@ -5,7 +5,9 @@ import Link from "next/link";
 import { loadFeedStatus, loadHeartbeats } from "@/lib/data-status";
 import { formatEt } from "@/lib/dates";
 
-export const revalidate = 3600;
+import { StatusRefresh } from "@/components/StatusRefresh";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Data status — Pembroke, NH",
@@ -42,6 +44,7 @@ export default function StatusPage() {
 
   return (
     <div className="container-page">
+      <StatusRefresh />
       <nav className="text-sm text-stone-500">
         <Link href="/" className="hover:underline">Pembroke</Link> / Data status
       </nav>
@@ -109,7 +112,7 @@ export default function StatusPage() {
         </section>
       )}
 
-      <p className="mt-8 text-xs text-stone-500">Checked {formatEt(now)}.</p>
+      <p className="mt-8 text-xs text-stone-500">Checked {formatEt(now)}. Rechecks every five minutes while this tab is visible.</p>
     </div>
   );
 }

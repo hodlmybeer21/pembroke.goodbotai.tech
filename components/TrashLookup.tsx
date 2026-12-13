@@ -7,10 +7,7 @@
 
 import { useMemo, useState } from "react";
 
-interface TrashHit {
-  street: string;
-  day: string;
-}
+import { trashLookup } from "@/lib/matchTrash";
 
 interface Props {
   byDay: Record<string, string[]>;
@@ -32,42 +29,14 @@ export function TrashLookup({
 }: Props) {
   const [q, setQ] = useState("");
 
-  // Build a flat searchable list once. We sort by the original by-day
-  // list order (Monday, Wednesday, Thursday, Friday — Pembroke has no
-  // Tuesday service) so the day-grouped "browse" view below the
-  // search box stays in the same order as the town PDF.
-  const flat: TrashHit[] = useMemo(() => {
-    const out: TrashHit[] = [];
-    const order = byDayOrder.length ? byDayOrder : DAY_ORDER;
-    for (const day of order) {
-      for (const street of byDay[day] ?? []) {
-        out.push({ street, day });
-      }
-    }
-    for (const street of noPickup) {
-      out.push({ street, day: "No pickup" });
-    }
-    return out;
-  }, [byDay, noPickup, byDayOrder]);
-
-  const trimmed = q.trim().toLowerCase();
-  const hits: TrashHit[] = useMemo(() => {
-    if (!trimmed) return [];
-    const scored: Array<{ hit: TrashHit; pos: number; len: number }> = [];
-    for (const h of flat) {
-      const pos = h.street.toLowerCase().indexOf(trimmed);
-      if (pos < 0) continue;
-      scored.push({ hit: h, pos, len: h.street.length });
-    }
-    scored.sort((a, b) => a.pos - b.pos || a.len - b.len);
-    return scored.slice(0, 8).map((s) => s.hit);
-  }, [flat, trimmed]);
+  const trimmed = q.trim();
+  const { hits, day, outsideRange } = useMemo(() => trashLookup(trimmed), [trimmed]);
 
   return (
     <div>
       <div className="mb-6">
         <label htmlFor="street-input" className="block text-sm font-medium text-stone-700 mb-1.5">
-          Find your street
+          Find your address or street
         </label>
         <input
           id="street-input"
@@ -77,11 +46,15 @@ export function TrashLookup({
           spellCheck={false}
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="e.g. Main Street, Buck, Plausawa Hill"
+          placeholder="e.g. 200 Buck Street"
           className="w-full px-3 py-2.5 border border-stone-300 rounded-md text-sm bg-white focus:border-brand-500"
         />
-        <p className="mt-1.5 text-xs text-stone-500">
-          {trimmed
+        <p role="status" className="mt-1.5 text-xs text-stone-500">
+          {outsideRange
+            ? "That number is outside the listed ranges. Confirm pickup with Public Works at 603-485-4422."
+            : !day && hits.some(hit => hit.start)
+            ? "Enter your house number and full street name to check the listed ranges."
+            : trimmed
             ? `${hits.length} match${hits.length === 1 ? "" : "es"}`
             : "Type to search the town's full route list. Matches are case-insensitive and partial (e.g. \"Buck\" finds both halves of Buck Street)."}
         </p>
@@ -125,11 +98,11 @@ export function TrashLookup({
       )}
 
       {/* Curbside reminder — same for every day. */}
-      {trimmed && hits.length > 0 && hits[0].day !== "No pickup" && (
+      {trimmed && day && (
         <div className="surface p-4 mb-8 border-l-4 border-amber-400">
           <div className="text-sm font-medium text-stone-900 mb-1">Reminder</div>
           <p className="text-sm text-stone-700">
-            Carts curbside by <strong>6:45 am</strong> on {hits[0].day}. Recycling
+            Carts curbside by <strong>6:45 am</strong> on {day}. Recycling
             pickup is mandatory in Pembroke — recyclables go in the same cart as
             trash (zero-sort). The new truck picks up one side of the street at a
             time, so your pickup may arrive at a different hour than in past
