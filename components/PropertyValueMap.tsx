@@ -6,11 +6,7 @@
 // bundle for one page. The map is progressively enhanced: the table below
 // always works, the map is the visual layer on top.
 //
-// Pins are colored by how the sale compared to the town's assessed value:
-//   green  = sold above assessment
-//   amber  = sold within 10% of assessment
-//   red    = sold below assessment  <- what Tyler is looking for
-
+import { absolutePercent, bands, bucket, focusSale } from "@/lib/property-comparison";
 import { useEffect, useRef, useState } from "react";
 
 export interface MapPin {
@@ -20,14 +16,12 @@ export interface MapPin {
   address: string;
   salePrice: number;
   assessed: number;
-  pct: number | null;
-  below: boolean;
   saleDate: string;
 }
 
 interface Props {
   pins: MapPin[];
-  focusId: string | null;
+  focus: { id: string } | null;
   onSelect: (id: string) => void;
 }
 
@@ -35,9 +29,7 @@ const LEAFLET_CSS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
 const LEAFLET_JS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
 
 function pinColor(p: MapPin): string {
-  if (p.below) return "#b91c1c";      // red — sold below assessment
-  if (p.pct !== null && p.pct < 10) return "#b45309"; // amber — within 10%
-  return "#15803d";                    // green — above assessment
+  return bands[bucket(p.salePrice, p.assessed)].color;
 }
 
 function popupHtml(p: MapPin): string {
@@ -45,20 +37,18 @@ function popupHtml(p: MapPin): string {
   const diff = p.salePrice - p.assessed;
   const sign = diff >= 0 ? "+" : "−";
   return `
-    <div style="font-family:system-ui,-apple-system,sans-serif;min-width:190px">
+    <div style="font-family:system-ui,-apple-system,sans-serif;overflow-wrap:anywhere">
       <div style="font-weight:700;font-size:14px;margin-bottom:2px">${p.address ?? "Pembroke, NH"}</div>
       <div style="font-size:12px;color:#57534e;margin-bottom:6px">Sold ${p.saleDate}</div>
       <div style="font-size:13px;line-height:1.55">
         Sale price <b>${money(p.salePrice)}</b><br/>
         Town assessed <b>${money(p.assessed)}</b><br/>
-        <span style="color:${pinColor(p)};font-weight:700">${sign}${money(Math.abs(diff))} (${
-          p.pct !== null ? (diff >= 0 ? "+" : "−") + Math.abs(p.pct).toFixed(1) : "—"
-        }%)</span>
+        <span style="color:${pinColor(p)};font-weight:700">${sign}${money(Math.abs(diff))} (${sign}${absolutePercent(diff, p.assessed)}%)</span>
       </div>
     </div>`;
 }
 
-export function PropertyValueMap({ pins, focusId, onSelect }: Props) {
+export function PropertyValueMap({ pins, focus, onSelect }: Props) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<any>(null);
   const layerRef = useRef<any>(null);
@@ -91,8 +81,6 @@ export function PropertyValueMap({ pins, focusId, onSelect }: Props) {
       mapRef.current = map;
       layerRef.current = L.layerGroup().addTo(map);
       setReady(true);
-      // Leaflet needs a nudge when it mounts inside a flex/grid container.
-      setTimeout(() => map.invalidateSize(), 120);
     };
 
     if ((window as any).L) {
@@ -121,6 +109,16 @@ export function PropertyValueMap({ pins, focusId, onSelect }: Props) {
     };
   }, []);
 
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!ready || !container) return;
+    const observer = new ResizeObserver(() => {
+      if (container.clientWidth) mapRef.current?.invalidateSize({ animate: false });
+    });
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [ready]);
+
   // Draw the pins.
   useEffect(() => {
     if (!ready || !mapRef.current) return;
@@ -139,7 +137,7 @@ export function PropertyValueMap({ pins, focusId, onSelect }: Props) {
         fillColor: pinColor(p),
         fillOpacity: 0.75,
       });
-      marker.bindPopup(popupHtml(p), { closeButton: false, maxWidth: 240 });
+      marker.bindPopup(popupHtml(p), { maxWidth: 200, autoPanPadding: [16, 20] });
       marker.on("click", () => onSelect(p.id));
       marker.addTo(layer);
       markersRef.current.set(p.id, marker);
@@ -148,16 +146,13 @@ export function PropertyValueMap({ pins, focusId, onSelect }: Props) {
 
   // Pan to whatever the user picked in the table.
   useEffect(() => {
-    if (!ready || !focusId) return;
-    const marker = markersRef.current.get(focusId);
+    if (!ready || !focus) return;
+    const marker = markersRef.current.get(focus.id);
     if (!marker || !mapRef.current) return;
-    const pin = pins.find((p) => p.id === focusId);
+    const pin = pins.find((p) => p.id === focus.id);
     if (!pin) return;
-    mapRef.current.setView([pin.lat, pin.lon], Math.max(mapRef.current.getZoom(), 16), {
-      animate: true,
-    });
-    marker.openPopup();
-  }, [focusId, ready, pins]);
+    focusSale(mapRef.current, marker, [pin.lat, pin.lon]);
+  }, [focus, ready, pins]);
 
   if (failed) {
     return (

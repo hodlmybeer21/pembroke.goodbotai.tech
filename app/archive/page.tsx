@@ -53,7 +53,8 @@ function loadArchive(): ArchiveIndex | null {
   }
 }
 
-export default async function ArchivePage({ searchParams }: { searchParams: { committee?: string; q?: string } }) {
+export default async function ArchivePage({ searchParams: query }: { searchParams: Promise<{ committee?: string; q?: string }> }) {
+  const searchParams = await query;
   const archive = loadArchive();
 
   if (!archive || archive.count === 0) {

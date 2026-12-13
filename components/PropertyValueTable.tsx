@@ -6,7 +6,8 @@
 // The table is the primary view on mobile (the map is the secondary one),
 // and clicking a row pans the map to that property.
 
-import { useMemo, useState } from "react";
+import { absolutePercent, bands, bucket } from "@/lib/property-comparison";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { PropertyValueMap, type MapPin } from "./PropertyValueMap";
 import type { PropertySale } from "@/lib/property-values";
 import type { PropertyEstimate } from "@/lib/property-estimates";
@@ -35,24 +36,19 @@ function fmtDate(iso: string) {
   return `${mi} ${Number(d)}, ${y}`;
 }
 
-function bucket(s: PropertySale): "below" | "near" | "above" {
-  if (s.below_assessment) return "below";
-  if (s.pct_of_assessed !== null && s.pct_of_assessed < 10) return "near";
-  return "above";
-}
-
 const FILTERS: Array<{ key: Filter; label: string }> = [
   { key: "all", label: "All sales" },
-  { key: "below", label: "Below assessment" },
-  { key: "near", label: "Within 10%" },
-  { key: "above", label: "Above assessment" },
+  { key: "below", label: bands.below.label },
+  { key: "near", label: bands.near.label },
+  { key: "above", label: bands.above.label },
 ];
 
 export function PropertyValueTable({ sales, generatedAt, sourceUrl, taxRate, estimates = {} }: Props) {
   const [filter, setFilter] = useState<Filter>("all");
   const [scope, setScope] = useState<Scope>("market");
   const [sort, setSort] = useState<SortKey>("date");
-  const [focusId, setFocusId] = useState<string | null>(null);
+  const [focus, setFocus] = useState<{ id: string } | null>(null);
+  const mapSection = useRef<HTMLDivElement>(null);
   const [showMap, setShowMap] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
 
@@ -65,7 +61,7 @@ export function PropertyValueTable({ sales, generatedAt, sourceUrl, taxRate, est
 
   const rows = useMemo(() => {
     let out = scoped.slice();
-    if (filter !== "all") out = out.filter((s) => bucket(s) === filter);
+    if (filter !== "all") out = out.filter((s) => bucket(s.sale_price, s.assessed) === filter);
     const dir = sort === "date" ? -1 : 1;
     out.sort((a, b) => {
       switch (sort) {
@@ -79,13 +75,13 @@ export function PropertyValueTable({ sales, generatedAt, sourceUrl, taxRate, est
           return (ea - eb) * dir;
         }
         case "pct":
-          return ((a.pct_of_assessed ?? 0) - (b.pct_of_assessed ?? 0)) * dir;
+          return (a.sale_price / a.assessed - b.sale_price / b.assessed) * dir;
         default:
           return a.sale_date < b.sale_date ? -dir : a.sale_date > b.sale_date ? dir : 0;
       }
     });
     return out;
-  }, [scoped, filter, sort]);
+  }, [scoped, filter, sort, estimates]);
 
   const pins = useMemo<MapPin[]>(
     () =>
@@ -96,8 +92,6 @@ export function PropertyValueTable({ sales, generatedAt, sourceUrl, taxRate, est
         address: s.address ?? "Pembroke, NH",
         salePrice: s.sale_price,
         assessed: s.assessed,
-        pct: s.pct_of_assessed,
-        below: s.below_assessment,
         saleDate: fmtDate(s.sale_date),
       })),
     [rows]
@@ -106,7 +100,7 @@ export function PropertyValueTable({ sales, generatedAt, sourceUrl, taxRate, est
   const counts = useMemo(() => {
     let below = 0, near = 0, above = 0;
     for (const s of scoped) {
-      const b = bucket(s);
+      const b = bucket(s.sale_price, s.assessed);
       if (b === "below") below++;
       else if (b === "near") near++;
       else above++;
@@ -119,10 +113,11 @@ export function PropertyValueTable({ sales, generatedAt, sourceUrl, taxRate, est
     [sales]
   );
 
-  const selectRow = (id: string) => {
-    setFocusId(id);
+  const selectRow = useCallback((id: string) => {
+    setFocus({ id });
     setShowMap(true);
-  };
+    requestAnimationFrame(() => mapSection.current?.scrollIntoView({ block: "center" }));
+  }, []);
 
   const sortBtn = (key: SortKey, label: string, align: string = "text-right") => (
     <button
@@ -143,10 +138,10 @@ export function PropertyValueTable({ sales, generatedAt, sourceUrl, taxRate, est
     <div>
       {/* Summary numbers */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Stat label="Sales shown" value={String(counts.all)} />
-        <Stat label="Sold above assessment" value={String(counts.above)} tone="green" />
-        <Stat label="Within 10%" value={String(counts.near)} tone="amber" />
-        <Stat label="Sold below assessment" value={String(counts.below)} tone="red" />
+        <Stat label="Total sales in scope" value={String(counts.all)} />
+        <Stat label={bands.above.label} value={String(counts.above)} tone="green" />
+        <Stat label={bands.near.label} value={String(counts.near)} tone="amber" />
+        <Stat label={bands.below.label} value={String(counts.below)} tone="red" />
       </div>
       <p className="mt-2 text-xs text-stone-500">
         {scope === "market"
@@ -221,19 +216,27 @@ export function PropertyValueTable({ sales, generatedAt, sourceUrl, taxRate, est
         </button>
       </div>
 
-      <div className={`mt-4 ${showMap ? "" : "hidden sm:block"}`}>
-        <PropertyValueMap pins={pins} focusId={focusId} onSelect={selectRow} />
+      <div ref={mapSection} className={`mt-4 ${showMap ? "" : "hidden sm:block"}`}>
+        <PropertyValueMap pins={pins} focus={focus} onSelect={selectRow} />
         <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-stone-600">
-          <Legend color="#b91c1c" label="Sold below assessed value" />
-          <Legend color="#b45309" label="Within 10% of assessed value" />
-          <Legend color="#15803d" label="Sold above assessed value" />
+          {Object.entries(bands).map(([key, band]) => <Legend key={key} {...band} />)}
         </div>
       </div>
 
       {/* Table */}
-      <div className="mt-6 overflow-x-auto">
-        <table className="w-full min-w-[780px] border-collapse text-sm">
-          <thead>
+      <div className="mt-6 md:overflow-x-auto">
+        <label className="mb-3 flex items-center gap-2 text-sm md:hidden">
+          Sort by
+          <select className="min-h-[44px] rounded border border-stone-300 bg-white px-2" value={sort} onChange={e => setSort(e.target.value as SortKey)}>
+            <option value="date">Newest sale</option>
+            <option value="price">Sale price</option>
+            <option value="assessed">Town assessed</option>
+            <option value="estimate">Est. value today</option>
+            <option value="pct">Difference</option>
+          </select>
+        </label>
+        <table className="block w-full md:table md:min-w-[780px] border-collapse text-sm">
+          <thead className="hidden md:table-header-group">
             <tr className="border-b border-stone-300 text-left">
               <th className="py-2 pr-3 font-semibold text-stone-900">{sortBtn("date", "Sold", "text-left")}</th>
               <th className="py-2 pr-3 font-semibold text-stone-900">Address</th>
@@ -248,21 +251,22 @@ export function PropertyValueTable({ sales, generatedAt, sourceUrl, taxRate, est
               <th className="py-2 text-right font-semibold text-stone-900">{sortBtn("pct", "Difference")}</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="block space-y-3 md:table-row-group md:space-y-0">
             {rows.map((s) => {
-              const b = bucket(s);
-              const diff = s.difference;
+              const b = bucket(s.sale_price, s.assessed);
+              const diff = s.sale_price - s.assessed;
               const sign = diff >= 0 ? "+" : "−";
               return (
                 <tr
                   key={s.cama}
+                  data-sale-card={s.cama}
                   onClick={() => selectRow(s.cama)}
-                  className={`cursor-pointer border-b border-stone-200 align-top ${
-                    focusId === s.cama ? "bg-amber-50" : "hover:bg-stone-50"
+                  className={`grid cursor-pointer grid-cols-2 gap-x-2 rounded-lg border border-stone-200 p-3 align-top md:table-row md:rounded-none md:border-0 md:border-b md:p-0 ${
+                    focus?.id === s.cama ? "bg-amber-50" : "hover:bg-stone-50"
                   }`}
                 >
-                  <td className="py-2 pr-3 whitespace-nowrap text-stone-600">{fmtDate(s.sale_date)}</td>
-                  <td className="py-2 pr-3">
+                  <td className="col-span-2 pr-3 text-xs text-stone-600 md:whitespace-nowrap md:py-2 md:text-sm"><span className="md:hidden">Sold </span>{fmtDate(s.sale_date)}</td>
+                  <td className="col-span-2 py-2 pr-3">
                     <div className="font-medium text-stone-900">{s.address ?? "—"}</div>
                     <div className="text-xs text-stone-500">
                       {[s.beds ? `${s.beds} bd` : null, s.baths ? `${s.baths} ba` : null, s.sqft ? `${Number(s.sqft).toLocaleString()} sqft` : null]
@@ -273,20 +277,22 @@ export function PropertyValueTable({ sales, generatedAt, sourceUrl, taxRate, est
                       )}
                     </div>
                   </td>
-                  <td className="py-2 pr-3 text-right font-medium text-stone-900">{money(s.sale_price)}</td>
-                  <td className="py-2 pr-3 text-right text-stone-700">{money(s.assessed)}</td>
+                  <td className="py-2 font-medium text-stone-900 md:pr-3 md:text-right"><MobileLabel>Sale price</MobileLabel>{money(s.sale_price)}</td>
+                  <td className="py-2 text-stone-700 md:pr-3 md:text-right"><MobileLabel>Town assessed</MobileLabel>{money(s.assessed)}</td>
                   {(() => {
                     const est = estimates[(s.address ?? "").trim().toLowerCase()];
                     if (!est) {
                       return (
-                        <td className="py-2 pr-3 text-right">
+                        <td className="py-2 md:pr-3 md:text-right">
+                          <MobileLabel>Est. value today</MobileLabel>
                           <span className="text-xs text-stone-400">no estimate</span>
                         </td>
                       );
                     }
                     const isOpen = expanded === s.cama;
                     return (
-                      <td className="py-2 pr-3 text-right">
+                      <td className="py-2 md:pr-3 md:text-right">
+                          <MobileLabel>Est. value today</MobileLabel>
                         <div className="font-medium text-stone-900">{money(est.estimate)}</div>
                         <div className="text-xs text-stone-500">
                           {money(est.low)}&ndash;{money(est.high)}
@@ -305,12 +311,14 @@ export function PropertyValueTable({ sales, generatedAt, sourceUrl, taxRate, est
                     );
                   })()}
                   {taxRate ? (
-                    <td className="py-2 pr-3 text-right whitespace-nowrap text-stone-600">
+                    <td className="py-2 text-stone-600 md:whitespace-nowrap md:pr-3 md:text-right">
+                      <MobileLabel>Est. tax bill</MobileLabel>
                       {money(Math.round((s.assessed / 1000) * taxRate))}
                       <span className="text-xs text-stone-400">/yr</span>
                     </td>
                   ) : null}
-                  <td className="py-2 text-right whitespace-nowrap">
+                  <td className="col-span-2 py-2 md:whitespace-nowrap md:text-right">
+                    <MobileLabel>Difference</MobileLabel>
                     <span
                       className={`font-semibold ${
                         b === "below" ? "text-red-700" : b === "near" ? "text-amber-700" : "text-green-700"
@@ -321,8 +329,11 @@ export function PropertyValueTable({ sales, generatedAt, sourceUrl, taxRate, est
                     </span>
                     <span className="ml-1 text-xs text-stone-500">
                       ({sign}
-                      {Math.abs(s.pct_of_assessed ?? 0).toFixed(0)}%)
+                      {absolutePercent(diff, s.assessed)}%)
                     </span>
+                    <button type="button" className="mt-2 block min-h-[44px] w-full rounded-md border border-stone-300 md:hidden">
+                      View on map
+                    </button>
                   </td>
                 </tr>
               );
@@ -392,6 +403,10 @@ export function PropertyValueTable({ sales, generatedAt, sourceUrl, taxRate, est
       </p>
     </div>
   );
+}
+
+function MobileLabel({ children }: { children: string }) {
+  return <span className="block text-xs font-normal text-stone-600 md:hidden">{children}</span>;
 }
 
 function Stat({
