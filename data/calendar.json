@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-12T10:31:43.905092Z",
+ "generated_at": "2026-12-14T10:41:24.330773Z",
  "source": "https://www.pembroke-nh.com/calendar.aspx",
- "today": "2026-12-12",
+ "today": "2026-12-14",
  "counts": {
-  "events": 19,
-  "meetings": 10,
+  "events": 20,
+  "meetings": 11,
   "other": 9,
   "errors": 0
  },
@@ -115,6 +115,17 @@
    "title": "Planning Board Workshop",
    "eid": "444",
    "url": "https://www.pembroke-nh.com/Calendar.aspx?EID=444",
+   "is_meeting": true,
+   "last_meeting": null,
+   "last_minutes_url": null
+  },
+  {
+   "date": "2027-03-23",
+   "time": "6:30 PM",
+   "all_day": false,
+   "title": "Planning Board Meeting",
+   "eid": "415",
+   "url": "https://www.pembroke-nh.com/Calendar.aspx?EID=415",
    "is_meeting": true,
    "last_meeting": null,
    "last_minutes_url": null
