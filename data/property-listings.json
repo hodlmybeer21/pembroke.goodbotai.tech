@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T10:30:33.715189+00:00",
+ "generated_at": "2026-12-15T10:30:33.612288+00:00",
  "source": "Current active listings (Redfin / Movoto) matched to Town of Pembroke property records",
  "count": 3,
  "below_assessment_count": 0,
@@ -626,11 +626,11 @@
    "zip": "03275",
    "list_price": 400000,
    "beds": 3,
-   "baths": 2,
+   "baths": 2.0,
    "sqft": 1374,
    "property_type": "Single Family",
-   "source_url": "https://www.movoto.com/suncook-nh/417-e-meadow-ln-suncook-nh-03275/pid_apslyf4nih/",
-   "source": "movoto",
+   "source_url": "https://www.redfin.com/NH/Pembroke/417-E-Meadow-Ln-03275/home/96573946",
+   "source": "redfin",
    "no_assessment_reason": "no_parcel"
   },
   {
@@ -708,7 +708,7 @@
    "city": "Pembroke",
    "state": "NH",
    "zip": "03275",
-   "list_price": 325000,
+   "list_price": 320000,
    "beds": 3,
    "baths": 1.5,
    "sqft": 1100,
