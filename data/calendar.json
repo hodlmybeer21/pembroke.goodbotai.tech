@@ -1,36 +1,14 @@
 {
- "generated_at": "2026-12-14T10:41:24.330773Z",
+ "generated_at": "2026-12-15T10:41:19.110054Z",
  "source": "https://www.pembroke-nh.com/calendar.aspx",
- "today": "2026-12-14",
+ "today": "2026-12-15",
  "counts": {
-  "events": 20,
-  "meetings": 11,
+  "events": 18,
+  "meetings": 9,
   "other": 9,
   "errors": 0
  },
  "meetings": [
-  {
-   "date": "2026-12-14",
-   "time": "5:00 PM",
-   "all_day": false,
-   "title": "Energy Committee Meeting",
-   "eid": "547",
-   "url": "https://www.pembroke-nh.com/Calendar.aspx?EID=547",
-   "is_meeting": true,
-   "last_meeting": null,
-   "last_minutes_url": null
-  },
-  {
-   "date": "2026-12-14",
-   "time": "7:00 PM",
-   "all_day": false,
-   "title": "Conservation Commission Meeting",
-   "eid": "548",
-   "url": "https://www.pembroke-nh.com/Calendar.aspx?EID=548",
-   "is_meeting": true,
-   "last_meeting": null,
-   "last_minutes_url": null
-  },
   {
    "date": "2026-12-16",
    "time": "6:00 PM",
