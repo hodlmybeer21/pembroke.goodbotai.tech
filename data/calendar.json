@@ -1,25 +1,14 @@
 {
- "generated_at": "2026-12-15T10:41:19.110054Z",
+ "generated_at": "2026-12-17T10:41:00.478189Z",
  "source": "https://www.pembroke-nh.com/calendar.aspx",
- "today": "2026-12-15",
+ "today": "2026-12-17",
  "counts": {
-  "events": 18,
-  "meetings": 9,
+  "events": 17,
+  "meetings": 8,
   "other": 9,
   "errors": 0
  },
  "meetings": [
-  {
-   "date": "2026-12-16",
-   "time": "6:00 PM",
-   "all_day": false,
-   "title": "Select Board Meeting",
-   "eid": "506",
-   "url": "https://www.pembroke-nh.com/Calendar.aspx?EID=506",
-   "is_meeting": true,
-   "last_meeting": null,
-   "last_minutes_url": null
-  },
   {
    "date": "2026-12-22",
    "time": "6:30 PM",
