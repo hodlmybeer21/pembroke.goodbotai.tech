@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T10:30:18.530707+00:00",
+ "generated_at": "2026-12-17T10:30:18.726538+00:00",
  "source": "Current active listings (Redfin / Movoto) matched to Town of Pembroke property records",
  "count": 2,
  "below_assessment_count": 0,
@@ -67,8 +67,8 @@
    "match_miles": 0.083
   }
  ],
- "total_count": 39,
- "unmatched_count": 37,
+ "total_count": 40,
+ "unmatched_count": 38,
  "unmatched_listings": [
   {
    "address": "311 Academy Rd",
@@ -533,6 +533,20 @@
    "no_assessment_reason": "no_parcel"
   },
   {
+   "address": "44 Donna Dr",
+   "city": "Pembroke",
+   "state": "NH",
+   "zip": "03275",
+   "list_price": 380000,
+   "beds": 3,
+   "baths": 1.5,
+   "sqft": 1344,
+   "property_type": "Single Family",
+   "source_url": "https://www.redfin.com/NH/Pembroke/44-Donna-Dr-03275/home/96448105",
+   "source": "redfin",
+   "no_assessment_reason": "no_parcel"
+  },
+  {
    "address": "511 Pembroke St",
    "city": "Pembroke",
    "state": "NH",
@@ -547,20 +561,6 @@
    "no_assessment_reason": "no_parcel"
   },
   {
-   "address": "159 Tina Dr Unit B",
-   "city": "Pembroke",
-   "state": "NH",
-   "zip": "03275",
-   "list_price": 320000,
-   "beds": 3,
-   "baths": 1.5,
-   "sqft": 1100,
-   "property_type": "Condo",
-   "source_url": "https://www.redfin.com/NH/Pembroke/159-Tina-Dr-03275/unit-B/home/88235763",
-   "source": "redfin",
-   "no_assessment_reason": "condo_unit"
-  },
-  {
    "address": "6 Remington Ct",
    "city": "Pembroke",
    "state": "NH",
@@ -571,6 +571,20 @@
    "sqft": 1426,
    "property_type": "Condo",
    "source_url": "https://www.redfin.com/NH/Pembroke/6-Remington-Ct-03275/home/96589907",
+   "source": "redfin",
+   "no_assessment_reason": "no_parcel"
+  },
+  {
+   "address": "549 N Pembroke Rd",
+   "city": "Pembroke",
+   "state": "NH",
+   "zip": "03275",
+   "list_price": 229900,
+   "beds": 1,
+   "baths": 1.0,
+   "sqft": 770,
+   "property_type": "Single Family",
+   "source_url": "https://www.redfin.com/NH/Pembroke/549-N-Pembroke-Rd-03275/home/96564296",
    "source": "redfin",
    "no_assessment_reason": "no_parcel"
   },
