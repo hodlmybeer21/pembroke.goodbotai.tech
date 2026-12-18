@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T10:30:18.726538+00:00",
+ "generated_at": "2026-12-18T10:30:18.520714+00:00",
  "source": "Current active listings (Redfin / Movoto) matched to Town of Pembroke property records",
  "count": 2,
  "below_assessment_count": 0,
@@ -67,8 +67,8 @@
    "match_miles": 0.083
   }
  ],
- "total_count": 40,
- "unmatched_count": 38,
+ "total_count": 39,
+ "unmatched_count": 37,
  "unmatched_listings": [
   {
    "address": "311 Academy Rd",
@@ -543,20 +543,6 @@
    "sqft": 1344,
    "property_type": "Single Family",
    "source_url": "https://www.redfin.com/NH/Pembroke/44-Donna-Dr-03275/home/96448105",
-   "source": "redfin",
-   "no_assessment_reason": "no_parcel"
-  },
-  {
-   "address": "511 Pembroke St",
-   "city": "Pembroke",
-   "state": "NH",
-   "zip": "03275",
-   "list_price": 350000,
-   "beds": 3,
-   "baths": 3.0,
-   "sqft": 2684,
-   "property_type": "Single Family",
-   "source_url": "https://www.redfin.com/NH/Pembroke/511-Pembroke-St-03275/home/108291004",
    "source": "redfin",
    "no_assessment_reason": "no_parcel"
   },
