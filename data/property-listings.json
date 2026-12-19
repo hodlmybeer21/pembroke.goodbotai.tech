@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T10:30:18.520714+00:00",
+ "generated_at": "2026-12-19T10:30:12.989553+00:00",
  "source": "Current active listings (Redfin / Movoto) matched to Town of Pembroke property records",
  "count": 2,
  "below_assessment_count": 0,
@@ -67,8 +67,8 @@
    "match_miles": 0.083
   }
  ],
- "total_count": 39,
- "unmatched_count": 37,
+ "total_count": 38,
+ "unmatched_count": 36,
  "unmatched_listings": [
   {
    "address": "311 Academy Rd",
@@ -487,20 +487,6 @@
    "sqft": 2381,
    "property_type": "Single Family",
    "source_url": "https://www.redfin.com/NH/Pembroke/241-Pembroke-St-03275/home/96639709",
-   "source": "redfin",
-   "no_assessment_reason": "no_parcel"
-  },
-  {
-   "address": "417 E Meadow Ln",
-   "city": "Pembroke",
-   "state": "NH",
-   "zip": "03275",
-   "list_price": 400000,
-   "beds": 3,
-   "baths": 2.0,
-   "sqft": 1374,
-   "property_type": "Single Family",
-   "source_url": "https://www.redfin.com/NH/Pembroke/417-E-Meadow-Ln-03275/home/96573946",
    "source": "redfin",
    "no_assessment_reason": "no_parcel"
   },
