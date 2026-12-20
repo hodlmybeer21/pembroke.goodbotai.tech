@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T10:30:12.989553+00:00",
+ "generated_at": "2026-12-20T10:37:24.936221+00:00",
  "source": "Current active listings (Redfin / Movoto) matched to Town of Pembroke property records",
  "count": 2,
  "below_assessment_count": 0,
@@ -525,7 +525,7 @@
    "zip": "03275",
    "list_price": 380000,
    "beds": 3,
-   "baths": 1.5,
+   "baths": 2.0,
    "sqft": 1344,
    "property_type": "Single Family",
    "source_url": "https://www.redfin.com/NH/Pembroke/44-Donna-Dr-03275/home/96448105",
