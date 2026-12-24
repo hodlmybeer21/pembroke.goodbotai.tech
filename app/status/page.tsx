@@ -30,9 +30,9 @@ const BADGE: Record<string, string> = {
 };
 
 const LABEL: Record<string, string> = {
-  ok: "On time",
-  late: "Late",
-  missing: "Missing",
+  ok: "Recent snapshot",
+  late: "Refresh unconfirmed",
+  missing: "Date unavailable",
   manual: "Updated by hand",
 };
 
@@ -50,40 +50,42 @@ export default function StatusPage() {
       </nav>
       <h1 className="mt-2 font-serif text-3xl font-semibold text-stone-900">Data status</h1>
       <p className="mt-2 max-w-2xl text-stone-700">
-        Every page on this site is built from data files refreshed by scheduled
-        jobs. This page reads each file&rsquo;s own timestamp, so a job that
-        stops running shows up here as <strong>Late</strong>.
+        Dates come from each source file, not the site build. They show when a snapshot was generated,
+        not when a job last succeeded. The tax map uses its coverage date. Weekly snapshots are flagged
+        at eight days. An unchanged file can also mean a check found nothing new.
       </p>
       <p className={`mt-4 inline-block rounded border px-3 py-1 text-sm font-medium ${late.length ? BADGE.late : BADGE.ok}`}>
         {late.length
-          ? `${late.length} feed${late.length === 1 ? " is" : "s are"} late or missing`
-          : "All scheduled feeds are on time"}
+          ? `${late.length} feed${late.length === 1 ? " is" : "s are"} unconfirmed or undated`
+          : "Scheduled snapshots are within their age limits"}
       </p>
 
       <div className="mt-6 overflow-x-auto">
-        <table className="w-full text-sm">
-          <thead>
+        <table className="w-full text-sm max-sm:block">
+          <thead className="max-sm:sr-only">
             <tr className="border-b border-stone-200 text-left text-xs uppercase tracking-wide text-stone-500">
               <th className="py-2 pr-3">Feed</th>
-              <th className="py-2 pr-3">Data as of</th>
+              <th className="py-2 pr-3">Source date</th>
               <th className="py-2 pr-3">Age</th>
               <th className="py-2 pr-3">Expected</th>
               <th className="py-2 pr-3">Status</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="max-sm:block">
             {feeds.map((f) => (
-              <tr key={f.file} className="border-b border-stone-100 align-top">
-                <td className="py-2 pr-3">
+              <tr key={f.file} className="border-b border-stone-100 align-top max-sm:grid max-sm:grid-cols-2 max-sm:py-2">
+                <td className="py-2 pr-3 max-sm:col-span-2">
                   <div className="font-medium text-stone-900">{f.label}</div>
                   <div className="text-xs text-stone-500">{f.usedOn}</div>
                 </td>
-                <td className="py-2 pr-3 text-stone-700">{f.asOf ? formatEt(f.asOf) : "—"}</td>
-                <td className="py-2 pr-3 text-stone-700">{age(f.ageHours)}</td>
+                <td className="py-2 pr-3 text-stone-700">{f.asOf ? <time dateTime={f.asOf}>{f.asOf.length === 10
+                    ? formatEt(`${f.asOf}T12:00:00Z`, {dateOnly: true})
+                    : formatEt(f.asOf)}</time> : "—"}</td>
+                <td className="py-2 pr-3 text-stone-700">{age(f.ageHours)}{f.ageHours !== null && <span className="sm:hidden"> old</span>}</td>
                 <td className="py-2 pr-3 text-stone-700">{f.cadence}</td>
                 <td className="py-2 pr-3">
                   <span className={`inline-block rounded border px-2 py-0.5 text-xs ${BADGE[f.state]}`}>
-                    {LABEL[f.state]}
+                    {f.state === "ok" && f.cadence === "annual" ? "Annual coverage" : LABEL[f.state]}
                   </span>
                 </td>
               </tr>

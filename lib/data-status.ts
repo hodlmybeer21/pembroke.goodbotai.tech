@@ -4,11 +4,7 @@ import { join } from "path";
 
 // lib/data-status.ts — how fresh each data feed is.
 //
-// Every feed on this site is a JSON file committed by a job on Tyler's
-// Mac (Hermes crons). Nothing here can see the Mac, so freshness is read
-// from each file's own generated_at stamp. A file that stops updating is
-// the visible symptom of a job that failed.
-//
+// Date each snapshot independently. Unchanged exports may skip publication.
 // Optional heartbeat file: data/cron-status.json. If a job writes it, the
 // /status page shows last run / last success / last error per job:
 //   {
@@ -47,12 +43,12 @@ export const FEEDS: FeedSpec[] = [
   // half days after every Sunday run, which is a false alarm: the
   // pipeline was working exactly as designed. The threshold has to be
   // longer than the real cadence or the status page cries wolf.
-  { file: "data/property-values.json", label: "Property sales vs. assessed", usedOn: "/property-values", cadence: "weekly", lateAfterHours: 14 * 24 },
+  { file: "data/property-values.json", label: "Property sales vs. assessed", usedOn: "/property-values", cadence: "weekly", lateAfterHours: 8 * 24 },
   { file: "data/property-listings.json", label: "Listings matched to parcels", usedOn: "/property-values", cadence: "daily", lateAfterHours: 60 },
   { file: "data/pembroke-listings.json", label: "Raw listings scrape", usedOn: "/property-values", cadence: "daily", lateAfterHours: 60 },
-  { file: "data/property-trends.json", label: "Property trends & tax bills", usedOn: "/, /property-values", cadence: "weekly", lateAfterHours: 14 * 24 },
+  { file: "data/property-trends.json", label: "Property trends & tax bills", usedOn: "/, /property-values", cadence: "weekly", lateAfterHours: 8 * 24 },
   { file: "data/governance-summary.json", label: "Decisions analysis", usedOn: "/, /decisions", cadence: "manual", lateAfterHours: null },
-  { file: "public/data/nh-tax-rates.json", label: "NH tax-rate map (DRA rates published; checked monthly)", usedOn: "/", cadence: "annual", lateAfterHours: 24 * 400, field: "completed_as_of" },
+  { file: "public/data/nh-tax-rates.json", label: "NH tax-rate map (DRA data through date)", usedOn: "/", cadence: "annual", lateAfterHours: 24 * 400, field: "completed_as_of" },
   { file: "data/officials.json", label: "Officials directory", usedOn: "/officials", cadence: "monthly", lateAfterHours: 40 * 24 },
   { file: "data/trash-routes.json", label: "Trash routes", usedOn: "/trash", cadence: "manual", lateAfterHours: null },
 ];
@@ -83,16 +79,23 @@ function readJson(rel: string): Record<string, unknown> | null {
   }
 }
 
+// Reject rollover dates, ambiguous local times and future timestamps.
+function sourceStamp(raw: unknown, now: Date): string | null {
+  if (typeof raw !== "string" || !/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2}))?$/.test(raw)) return null;
+  const day = new Date(raw.slice(0, 10));
+  if (!Number.isFinite(day.getTime()) || day.toISOString().slice(0, 10) !== raw.slice(0, 10)) return null;
+  return Date.parse(raw) <= now.getTime() ? raw : null;
+}
+
 export function loadFeedStatus(now = new Date()): FeedStatus[] {
   return FEEDS.map((f) => {
     const j = readJson(f.file);
-    const raw = j ? (j[f.field ?? "generated_at"] as string | undefined) : undefined;
-    const asOf = raw && !isNaN(new Date(raw).getTime()) ? raw : null;
+    const asOf = sourceStamp(j?.[f.field ?? "generated_at"], now);
     const ageHours = asOf ? (now.getTime() - new Date(asOf).getTime()) / 3600000 : null;
     let state: FeedStatus["state"];
     if (!j || !asOf) state = "missing";
     else if (f.lateAfterHours === null) state = "manual";
-    else state = ageHours! > f.lateAfterHours ? "late" : "ok";
+    else state = ageHours! >= f.lateAfterHours ? "late" : "ok";
     return { ...f, asOf, ageHours, state };
   });
 }
