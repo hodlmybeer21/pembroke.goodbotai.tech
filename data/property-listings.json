@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T10:34:33.894035+00:00",
+ "generated_at": "2026-12-24T10:30:52.798409+00:00",
  "source": "Current active listings (Redfin / Movoto) matched to Town of Pembroke property records",
  "count": 2,
  "below_assessment_count": 0,
@@ -67,8 +67,8 @@
    "match_miles": 0.083
   }
  ],
- "total_count": 38,
- "unmatched_count": 36,
+ "total_count": 37,
+ "unmatched_count": 35,
  "unmatched_listings": [
   {
    "address": "311 Academy Rd",
@@ -461,20 +461,6 @@
    "source_url": "https://www.redfin.com/NH/Pembroke/9-Keystone-Ln-03275/home/88236010",
    "source": "redfin",
    "no_assessment_reason": "no_parcel"
-  },
-  {
-   "address": "220 Belknap Dr Unit A",
-   "city": "Pembroke",
-   "state": "NH",
-   "zip": "03275",
-   "list_price": 439000,
-   "beds": 2,
-   "baths": 2.5,
-   "sqft": 1732,
-   "property_type": "Condo",
-   "source_url": "https://www.redfin.com/NH/Pembroke/220-Belknap-Dr-03275/unit-A/home/108646773",
-   "source": "redfin",
-   "no_assessment_reason": "condo_unit"
   },
   {
    "address": "241 Pembroke St",
