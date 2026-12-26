@@ -43,6 +43,10 @@ test('render archived facts, unknowns and conflicts; nearby controls select orig
   const show = parcel => exports.ParcelDetails({parcel,choose:r=>{selected=r}});
   const tree = show(rows.find(r=>r.id===archive.sales[0].cama));
   assert.match(renderToStaticMarkup(tree),/1,944 sq ft/);
+  assert.match(renderToStaticMarkup(tree),/9,005/);
+  const land=renderToStaticMarkup(show(rows.find(r=>r.id==='256-0010-001-000')));
+  assert.match(land,/Commercial Land/);
+  assert.doesNotMatch(land,/Tax illustration/);
   assert.match(renderToStaticMarkup(show(rows.find(r=>!r.assessment))),/No unique archive match/);
   assert.match(renderToStaticMarkup(show(rows.find(r=>r.history.some(e=>e.flag==='Conflict')))),/Conflicting/);
   function visit(node){

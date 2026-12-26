@@ -14,14 +14,14 @@ export default function Properties() {
       </svg>
       <p>Pembroke, NH · Dec 26, 2026 snapshot</p>
       <h1>Property directory</h1>
-      <div className={s.stats}><span><b>2,580</b> parcels</span><span><b>343</b> historical assessments</span><span><b>2,237</b> missing</span></div>
+      <div className={s.stats}><span><b>2,580</b> parcels</span><span><b>2,547</b> addresses or location labels</span><span><b>343</b> historical assessments</span></div>
     </header>
     <div className={s.notice}>No current assessments verified. <a href="/property-values">Compare recent home sales →</a></div>
     <Directory/>
     <section className={s.sources}>
       <h2 className="font-semibold">Sources and limits</h2>
       <p><a className="underline" href="https://www.axisgis.com/PembrokeNH/">Pembroke town archive</a> (Dec 10, 2026): reconstructed records, including transfers through Sep 28, 2026. Assessments have no confirmed tax year. This partial inventory is not the official tax roll.</p>
-      <p><a className="underline" href="https://nhgeodata.unh.edu/hosting/rest/services/Hosted/CAD_ParcelMosaic/FeatureServer/3">NH GRANIT / NH DRA</a> (checked Dec 26, 2026): state addresses fill gaps only for a unique parcel ID match. Search by ID for the 43 parcels without an address.</p>
+      <p><a className="underline" href="https://nhgeodata.unh.edu/hosting/rest/services/Hosted/CAD_ParcelMosaic/FeatureServer/3">NH GRANIT / NH DRA</a> (checked Dec 26, 2026): state records supply land use and fill address gaps by exact parcel ID. For repeated IDs we show a field only when all entries agree. Some locations are road or landmark labels, not numbered homes. The 33 parcels without addresses appear last and are searchable by ID.</p>
     </section>
   </div>;
 }

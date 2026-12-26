@@ -6,13 +6,21 @@ test('reviewed public snapshot: coverage, field boundaries and transfer flags', 
   const rows = JSON.parse(readFileSync('data/parcels.json','utf8'));
   assert.equal(rows.length,2580);
   assert.equal(new Set(rows.map(r=>r.id)).size,2580);
-  assert.equal(rows.filter(r=>!r.address).length,43);
+  assert.equal(rows.filter(r=>!r.address).length,33);
+  assert.equal(rows.filter(r=>r.landUse).length,2537);
+  for (const [id,address] of Object.entries({'256-0010-001-000':'801 SOUCOOK LANE','256-0013-000-000':'851 DOVER RD','262-0002-000-000':'422-430 FOURTH RANGE RD','262-0002-001-000':'411-413 THIRD RANGE RD'})) {
+    const row=rows.find(r=>r.id===id);
+    assert.equal(row.address,address);
+    assert.equal(row.source,'State');
+  }
   assert.equal(rows.filter(r=>r.assessment!==null).length,343);
   const events = rows.flatMap(r=>r.history);
   assert.equal(events.length,934);
   assert.equal(events.filter(e=>e.flag==='Conflict').length,2);
   for(const r of rows){
-    assert.deepEqual(Object.keys(r).sort(),['address','assessment','history','id','lat','lon','source']);
+    assert.deepEqual(Object.keys(r).sort(),['address','assessment','history','id','landUse','lat','lon','source']);
+    if(r.landUse!==null) assert.match(r.landUse,/^[A-Za-z0-9 &+/-]{1,40}$/);
+    assert.equal(!r.address,r.source==='Unavailable');
     assert.match(r.id,/^[A-Za-z0-9-]+$/);
     assert.match(r.address,/^[A-Za-z0-9 &().#/'-]*$/);
     assert.ok(['Archive','State','Unavailable'].includes(r.source));

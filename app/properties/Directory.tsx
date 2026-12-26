@@ -5,7 +5,7 @@ import records from '@/data/parcels.json';
 import {ParcelDetails} from './ParcelDetails';
 import s from './Atlas.module.css';
 
-export type Parcel = {id:string; address:string; source:string; lat:number; lon:number;
+export type Parcel = {id:string; address:string; landUse:string|null; source:string; lat:number; lon:number;
   assessment:number|null; history:{day:string; amount:number; flag:string}[]};
 const parcels: Parcel[] = records;
 const ParcelMap = dynamic(()=>import('./Map'),{ssr:false,loading:()=> <div className="h-72">Loading map…</div>});
@@ -53,11 +53,13 @@ export default function Directory(){
   const panel=useRef<HTMLDivElement>(null);
   const start=useRef<HTMLDivElement>(null);
   const ordered=useMemo(()=>[...parcels].sort((a,b)=>{
+    const missing=Number(!a.address.trim())-Number(!b.address.trim());
+    if(missing) return missing;
     if(sort==='recent') return (last(b)?.day??'').localeCompare(last(a)?.day??'');
     if(sort==='price') return (last(b)?.amount??0)-(last(a)?.amount??0);
     if(sort==='assessment') return (b.assessment??-1)-(a.assessment??-1);
     if(sort==='id') return collator.compare(a.id,b.id);
-    return collator.compare(a.address||'~',b.address||'~');
+    return collator.compare(a.address,b.address)||collator.compare(a.id,b.id);
   }),[sort]);
   const rows=useMemo(()=>{
     const q=normalize(query), id=compact(query);
@@ -132,6 +134,7 @@ export default function Directory(){
         <button aria-label={`Open ${p.id}`} onClick={()=>choose(p)}>{p.address||'Address unavailable'}<small>{p.id}</small></button>
       </th>)}</tr></thead><tbody>
         <tr>{saved.map(p=><td key={p.id}><small>Last qualified sale</small>{last(p)?money(last(p)!.amount):'None recorded'}<small>{last(p)?.day}</small></td>)}</tr>
+        <tr>{saved.map(p=><td key={p.id}><small>State land use</small>{p.landUse||'Not listed'}</td>)}</tr>
         <tr>{saved.map(p=><td key={p.id}><small>Historical assessment</small>{p.assessment===null?'Missing':money(p.assessment)}</td>)}</tr>
         <tr>{saved.map(p=><td key={p.id}><button aria-label={`Remove ${p.id} from comparison`} onClick={()=>setSaved(saved.filter(x=>x!==p))}>Remove</button></td>)}</tr>
       </tbody></table></div>
@@ -155,7 +158,7 @@ export default function Directory(){
         {paging}
         <div className={s.list}>{rows.slice(page*size,(page+1)*size).map(p=><div key={p.id} data-parcel={p.id} className={s.row}>
           <button className={s.open} aria-current={selected===p} onClick={()=>choose(p)}>
-            <span><strong>{p.address||'Address unavailable'}</strong><small>{p.id}</small></span>
+            <span><strong>{p.address||`Parcel ${p.id}`}</strong><small>{p.address?p.id:'No verified address'}</small>{p.landUse && <small>{p.landUse}</small>}</span>
             <span><small>Last Q sale</small>{last(p)?money(last(p)!.amount):'None recorded'}</span>
             <span><small>Historical assessment</small>{p.assessment===null?'Missing':money(p.assessment)}</span>
           </button>{compare(p)}
