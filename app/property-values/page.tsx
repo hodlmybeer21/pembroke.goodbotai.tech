@@ -45,6 +45,7 @@ export default function PropertyValuesPage() {
         <h1 className="font-serif text-3xl font-semibold text-stone-900 tracking-tight">
           Home sales vs. town assessed value
         </h1>
+        <a className="inline-block py-2 text-teal-800 underline" href="/properties">Search the full property directory →</a>
         <p className="mt-3 text-stone-600">
           This data hasn&apos;t been loaded yet. The numbers come straight from the{" "}
           <a
@@ -77,6 +78,7 @@ export default function PropertyValuesPage() {
         <h1 className="font-serif text-3xl font-semibold text-stone-900 tracking-tight">
           Home sales vs. town assessed value
         </h1>
+        <a className="inline-block py-2 text-teal-800 underline" href="/properties">Search the full property directory →</a>
         <p className="mt-2 max-w-2xl text-stone-600">
           {data.sales.length} Pembroke home sales ({saleRange(data.sales)}), each next to the assessed value the town
           bills property tax against. Tap any row to find it on the map.

@@ -158,6 +158,11 @@ export default async function HomePage() {
             <p>Trace votes, spending and dissent back to the minutes.</p>
             <small>{governance ? `${governance.totals.motions} motions · ${governance.totals.issues} issues · ${governance.totals.contested} contested votes` : "Decisions unavailable"}</small>
           </Link>
+          <Link href="/properties">
+            <strong>Property directory →</strong>
+            <p>Find a parcel by address or ID and explore its transfer history.</p>
+            <small>Interactive map · 2,580 parcels</small>
+          </Link>
           <Link href="/property-values">
             <strong>Home sales &amp; assessments →</strong>
             <p>Compare sale prices with town assessments on a map.</p>
