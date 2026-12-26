@@ -128,10 +128,10 @@ export default async function HomePage() {
       <div className={styles.lead}>
         <ResidentWeek calendar={calendar} now={now} />
         <div className={styles.local}>
-          <MyPembroke homes={homes} decisions={decisions} rates={trends?.tax_rate_history ?? {}} />
+          <MyPembroke homes={homes} decisions={decisions} rates={{...trends?.tax_rate_history, '2026':22.74}} />
           <details className={styles.sources}>
             <summary>Data coverage &amp; dates</summary>
-            <p>Only homes with a recorded sale or a matched listing appear here. Regular routes can change for holidays.</p>
+            <p>Parcel directory: Dec 26, 2026. A parcel can have a street address without a recorded sale or verified assessment. Regular routes can change for holidays.</p>
             <ul>
               <li>AxisGIS sales snapshot: {snapshot(values?.generated_at)}</li>
               <li>Matched listings: {snapshot(listings?.generated_at)}</li>
@@ -143,6 +143,19 @@ export default async function HomePage() {
         </div>
       </div>
 
+      <nav aria-label="Explore Pembroke" className="my-5 grid gap-3 sm:grid-cols-3">
+        {[
+          ["/development", "Local development", "Explore planning records and hearings"],
+          ["/money", "Your tax dollars", "See the breakdown and trace spending votes"],
+          ["/alerts", "Neighborhood alerts", "Choose what to follow on this device"]
+        ].map(([href,title,description])=><Link prefetch={false} key={href} href={href} className="rounded-xl bg-teal-950 p-4 text-white hover:bg-teal-900 focus-visible:ring-4 focus-visible:ring-amber-400">
+          <strong className="block font-serif text-xl text-white">{title} →</strong><span className="text-sm text-teal-100">{description}</span>
+        </Link>)}
+      </nav>
+      <details className="mb-5 rounded-lg border border-stone-200 p-3 text-sm">
+        <summary className="cursor-pointer font-semibold">Add My Pembroke to your home screen</summary>
+        <p className="mt-2">On iPhone, open in Safari and choose Share → Add to Home Screen. On Android, open in Chrome and choose Menu → Add to Home screen or Install app. Internet access is required.</p>
+      </details>
       <nav className={styles.services} aria-label="Resident services">
         {[
           ["/trash", "Trash day"], ["/report", "Report an issue"], ["/officials", "Find an official"],

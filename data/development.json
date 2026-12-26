@@ -1,0 +1,94 @@
+[
+  {
+    "title": "Block C replacement · 25-103 / SUP-AC 25-305",
+    "street": "High Street",
+    "address": "30 High St",
+    "parcel": "VW-0187-000-000",
+    "lat": 43.133359,
+    "lon": -71.457346,
+    "day": "2026-05-26",
+    "url": "https://www.pembroke-nh.com/AgendaCenter/ViewFile/Agenda/_05262026-323",
+    "hearing": "https://www.pembroke-nh.com/AgendaCenter/ViewFile/Agenda/_05262026-324",
+    "status": "Extension requested",
+    "history": [
+      {
+        "day": "2026-05-26",
+        "note": "One more year requested to demolish Block C and build the remaining 16 units of a 32-unit plan."
+      },
+      {
+        "day": "2025-05-27",
+        "note": "Conditional approval granted, as reported in the May 2026 agenda."
+      }
+    ]
+  },
+  {
+    "title": "Wetland buffer work · SUP-WP 26-302",
+    "street": "Smith Ave.",
+    "address": "101 Smith Ave",
+    "parcel": "266-0114-000-000",
+    "lat": 43.132067,
+    "lon": -71.444853,
+    "day": "2026-05-26",
+    "url": "https://www.pembroke-nh.com/AgendaCenter/ViewFile/Agenda/_05262026-323",
+    "hearing": "https://www.pembroke-nh.com/AgendaCenter/ViewFile/Agenda/_05262026-324",
+    "status": "Hearing noticed",
+    "history": [
+      {
+        "day": "2026-05-26",
+        "note": "Special use permit requested for a fence, two tree removals and landscaping in the wetland buffer."
+      }
+    ]
+  },
+  {
+    "title": "Subdivision · 26-01",
+    "day": "2026-01-27",
+    "street": "",
+    "url": "https://www.pembroke-nh.com/AgendaCenter/ViewFile/Minutes/_01272026-70",
+    "status": "Motion recorded",
+    "history": [
+      {
+        "day": "2026-01-27",
+        "note": "Motion to approve the subdivision with conditions."
+      }
+    ]
+  },
+  {
+    "title": "Special use permit · SUP-AC 25-311",
+    "day": "2025-08-26",
+    "street": "",
+    "url": "https://www.pembroke-nh.com/AgendaCenter/ViewFile/Minutes/_08262025-45",
+    "status": "Motion recorded",
+    "history": [
+      {
+        "day": "2025-08-26",
+        "note": "Motion for conditional approval pending final approval of minor site plan 25-105."
+      }
+    ]
+  },
+  {
+    "title": "Driveway construction · SUP-WP 25-309",
+    "day": "2025-07-22",
+    "street": "",
+    "url": "https://www.pembroke-nh.com/AgendaCenter/ViewFile/Minutes/_07222025-49",
+    "status": "Motion recorded",
+    "history": [
+      {
+        "day": "2025-07-22",
+        "note": "Motion to approve a wetlands special use permit with conditions."
+      }
+    ]
+  },
+  {
+    "title": "Major site plan · 25-101",
+    "day": "2025-04-22",
+    "street": "",
+    "url": "https://www.pembroke-nh.com/AgendaCenter/ViewFile/Minutes/_04222025-59",
+    "status": "Motion recorded",
+    "history": [
+      {
+        "day": "2025-04-22",
+        "note": "Motion to deny the application without prejudice."
+      }
+    ]
+  }
+]

@@ -177,6 +177,9 @@ export default function PrivacyPage() {
             us, and the town publishes it as a public record.
           </p>
           <p className="text-sm text-stone-700 leading-relaxed mt-3">
+            If you choose to remember a home, save properties or follow local topics, those choices and alert read status are kept in this browser. Anyone using the same browser profile may see them. Use the controls in each section or clear site data to remove them. Map providers can see your IP address and the area viewed when their tiles load.
+          </p>
+          <p className="text-sm text-stone-700 leading-relaxed mt-3">
             One deliberate omission: although property assessment records in
             New Hampshire are public, we do{" "}
             <strong>not</strong> publish or store property owners&apos; names
