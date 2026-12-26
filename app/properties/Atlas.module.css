@@ -1,0 +1,66 @@
+.atlas {
+  --pine:#0c6058; --ink:#162f38; --line:#d3ded9; --muted:#506569;
+  color:var(--ink); font: 15px/1.45 system-ui,sans-serif; font-variant-numeric:tabular-nums;
+}
+.hero {position:relative; isolation:isolate; overflow:hidden; border-radius:14px 14px 0 0; background:#123f40; color:#fffbee; padding:clamp(16px,3vw,32px)}
+.hero svg {position:absolute; right:0; top:0; height:100%; z-index:-1; color:#44706c; opacity:.3}
+.hero p {text-transform:uppercase; letter-spacing:.1em; font-size:11px; color:#f4d4a1; font-weight:700}
+.hero h1 {font:normal clamp(31px,6vw,58px)/1.1 Georgia,serif; letter-spacing:-.035em; margin:8px 0 18px}
+.stats {display:flex; gap:clamp(10px,3vw,30px); font-size:12px; color:#d4e6e1; align-items:baseline}
+.stats b {display:block; font:24px Georgia,serif; color:white}
+.notice,.bar,.paging {display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap}
+.notice {background:#f4eddf; padding:10px 16px; font-size:13px; border-radius:0 0 12px 12px}
+.notice a,.sources a {color:var(--pine); text-decoration:underline; text-underline-offset:3px; font-weight:600}
+.controls {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; align-items:end; margin:20px 0 10px}
+.controls label {font-size:13px; font-weight:650; min-width:0}
+.controls label:first-child {grid-column:1/-1; margin-right:62px}
+.controls button {grid-area:1/2; justify-self:end}
+.controls input,.controls select {display:block; width:100%; color:var(--ink); background:white; border:1px solid #9bafa9; padding:0 8px; height:46px; border-radius:8px; margin-top:5px; font:400 16px system-ui,sans-serif}
+.controls input {padding-left:14px; border-color:var(--pine)}
+.controls label:first-child {grid-row:1}
+.controls button,.bar button,.paging button,.add,.tray button {min-height:44px; font-size:14px; font-weight:650; color:var(--pine)}
+.atlas button:disabled {opacity:.5; cursor:not-allowed}
+.bar {scroll-margin-top:100px; padding:8px 0}
+.bar strong {font: bold 20px Georgia,serif}
+.toggle {display:flex; padding:3px; background:#e3ebe8; border-radius:10px}
+.toggle button {padding:0 16px; border-radius:7px}
+.toggle button[aria-pressed=true],.add[aria-pressed=true] {background:var(--pine); color:white}
+.note,.map p,.sources {color:var(--muted); font-size:14px}
+.map p {margin-bottom:12px}
+.paging {font-size:13px; margin:4px 0}
+.list,.tray,.panel {border:1px solid var(--line); border-radius:12px; background:white; box-shadow:0 4px 15px #123f4006}
+.row {position:relative; padding:14px; border-radius:10px}
+.row+.row {border-top:1px solid var(--line)}
+.row:hover,.row:has([aria-current=true]) {background:#eef6f3}
+.row:has([aria-current=true]) {box-shadow:inset 4px 0 var(--pine)}
+.open {display:grid; grid-template-columns:1fr 1fr; width:100%; text-align:left; gap:10px; font-size:14px; font-weight:550}
+.open span:first-child {grid-column:1/-1; padding-right:92px; overflow-wrap:anywhere}
+.open strong {color:var(--pine); font-size:15px}
+.open:hover strong,.tray th button:hover {text-decoration:underline}
+.open small,.tray small {display:block; font-weight:400; color:var(--muted); font-size:12px}
+.add {padding:0 9px; border:1px solid #a4bfb8; border-radius:8px; font-size:13px}
+.row .add {position:absolute; right:10px; top:12px}
+.tray,.panel {padding:0 14px 14px; margin:14px 0; background:#eef6f3; scroll-margin-top:98px; overflow-wrap:anywhere}
+.panel {background:white; border-top:4px solid var(--pine)}
+.scroll {overflow:auto; margin-bottom:8px}
+.tray table {width:100%; table-layout:fixed; background:white; text-align:left; min-width:100%}
+.tray table:has(th:nth-child(3)) {min-width:450px}
+.tray td,.tray th {vertical-align:top; border:1px solid var(--line); padding:6px; font-size:14px}
+.tray th button {text-align:left}
+.sources {border-top:1px solid var(--line); margin-top:28px; padding-top:16px; line-height:1.6}
+.sources p {margin-top:8px}
+@media(min-width:740px){
+  .hero svg {opacity:.86}
+  .stats {font-size:14px}
+  .stats b {display:inline; margin-right:4px}
+  .controls {grid-template-columns:minmax(0,1fr) 172px 190px auto; gap:14px}
+  .controls label:first-child,.controls button {grid-area:auto; margin:0}
+  .row {display:flex; align-items:center; gap:16px; padding:16px 20px}
+  .row .add {position:static; flex:none}
+  .open {grid-template-columns:2fr 1fr 1fr; align-items:center; font-size:16px}
+  .open span:first-child {grid-column:auto; padding:0}
+  .open strong {font-size:16px}
+  .open small,.tray small {font-size:13px}
+  .tray,.panel {padding:6px 22px 20px}
+  .tray td,.tray th {padding:10px 16px; font-size:17px}
+}

@@ -1,7 +1,9 @@
 'use client';
 import dynamic from 'next/dynamic';
-import {useState,useMemo,useCallback,useRef} from 'react';
+import {useState,useMemo,useCallback,useRef,useLayoutEffect} from 'react';
 import records from '@/data/parcels.json';
+import {ParcelDetails} from './ParcelDetails';
+import s from './Atlas.module.css';
 
 export type Parcel = {id:string; address:string; source:string; lat:number; lon:number;
   assessment:number|null; history:{day:string; amount:number; flag:string}[]};
@@ -9,57 +11,157 @@ const parcels: Parcel[] = records;
 const ParcelMap = dynamic(()=>import('./Map'),{ssr:false,loading:()=> <div className="h-72">Loading map…</div>});
 const money = (n:number)=>'$'+n.toLocaleString('en-US');
 const size = 12;
-const clean = (s:string)=>s.toUpperCase().replace(/[^A-Z0-9]/g,'');
+const aliases:Record<string,string> = {
+  ROAD:'RD', STREET:'ST', AVENUE:'AVE', DRIVE:'DR', LANE:'LN', COURT:'CT',
+  CIRCLE:'CIR', TERRACE:'TER', PLACE:'PL', BOULEVARD:'BLVD', HIGHWAY:'HWY',
+  TRAIL:'TRL', MEADOWS:'MDWS', EXTENSION:'EXT', PARKWAY:'PKWY', NORTH:'NO', SOUTH:'SO',
+  FIRST:'1ST', SECOND:'2ND', THIRD:'3RD', FOURTH:'4TH', FIFTH:'5TH', SIXTH:'6TH', SEVENTH:'7TH'
+};
+const compact = (text:string)=>text.toUpperCase().replace(/[^A-Z0-9]/g,'');
+const normalize = (text:string)=>text.toUpperCase().replace(/[^A-Z0-9-]+/g,' ').trim()
+  .split(' ').map(word=>aliases[word]??word).join(' ');
+const index = new Map(parcels.map(p=>[p.id,{
+  address:normalize(p.address), id:compact(p.id),
+  sale:p.history.filter(e=>e.flag==='Q' && e.amount>0).sort((a,b)=>b.day.localeCompare(a.day))[0]
+}]));
+const last = (p:Parcel)=>index.get(p.id)?.sale;
+const collator = new Intl.Collator('en-US',{numeric:true});
+function matches(p:Parcel,q:string,id:string){
+  const item=index.get(p.id)!;
+  if(item.id===id) return true;
+  if(/^\d+(ST|ND|RD|TH)(?: |$)/.test(q)) return (' '+item.address).includes(' '+q);
+  if(/^\d/.test(q)){
+    if(/^\d{3}-\d{4}(?:-|$)/.test(q) && item.id.startsWith(id)) return true;
+    const [number,...street]=q.split(' ');
+    const [house,...rest]=item.address.split(' ');
+    if(number===house) return compact(rest.join(' ')).startsWith(compact(street.join(' ')));
+    const joined=q.match(/^(\d+)([A-Z].*)$/);
+    return !!joined && joined[1]===house && compact(rest.join(' ')).startsWith(compact(normalize(joined[2])));
+  }
+  return item.id.includes(id) || item.address.includes(q) || compact(item.address).includes(compact(q));
+}
 
 export default function Directory(){
-  const [query,setQuery] = useState('');
-  const [page,setPage] = useState(0);
-  const [selected,setSelected] = useState<Parcel>();
-  const panel = useRef<HTMLDivElement>(null);
-  const rows = useMemo(()=>{
-    const q = clean(query);
-    if(!query.trim()) return parcels;
-    if(!q) return [];
-    return parcels.filter(r=>clean(r.address).includes(q)||clean(r.id).includes(q));
-  },[query]);
-  const choose = useCallback((row:Parcel)=>{
-    setSelected(row);
-    setPage(Math.floor(rows.indexOf(row)/size));
-    requestAnimationFrame(()=>panel.current?.focus());
-  },[rows]);
-  function search(text:string){setQuery(text);setPage(0);setSelected(undefined);}
-  return <section>
-    <label className="block font-semibold" htmlFor="parcel-search">Address or parcel ID</label>
-    <div className="flex gap-3 my-2">
-      <input id="parcel-search" type="search" autoComplete="off" className="flex-1 min-w-0 rounded-lg border border-stone-400 p-3" value={query} placeholder="Street, number or map-lot ID" onChange={e=>search(e.target.value)}/>
-      <button className="text-teal-800 font-semibold" onClick={()=>search('')}>Reset</button>
+  const [query,setQuery]=useState('');
+  const [filter,setFilter]=useState('all');
+  const [sort,setSort]=useState('address');
+  const [page,setPage]=useState(0);
+  const [map,setMap]=useState(false);
+  const [saved,setSaved]=useState<Parcel[]>([]);
+  const [selection,setSelection]=useState<{parcel:Parcel}>();
+  const selected=selection?.parcel;
+  const panel=useRef<HTMLDivElement>(null);
+  const start=useRef<HTMLDivElement>(null);
+  const ordered=useMemo(()=>[...parcels].sort((a,b)=>{
+    if(sort==='recent') return (last(b)?.day??'').localeCompare(last(a)?.day??'');
+    if(sort==='price') return (last(b)?.amount??0)-(last(a)?.amount??0);
+    if(sort==='assessment') return (b.assessment??-1)-(a.assessment??-1);
+    if(sort==='id') return collator.compare(a.id,b.id);
+    return collator.compare(a.address||'~',b.address||'~');
+  }),[sort]);
+  const rows=useMemo(()=>{
+    const q=normalize(query), id=compact(query);
+    return ordered.filter(p=>{
+      if(query.trim() && (!id || !matches(p,q,id))) return false;
+      switch(filter){
+        case 'qualified': return !!last(p);
+        case 'assessed': return p.assessment!==null;
+        case 'missing': return p.assessment===null;
+        case 'address': return !p.address;
+        case 'transfers': return !p.history.length;
+        default: return true;
+      }
+    });
+  },[ordered,query,filter]);
+  const choose=useCallback((row:Parcel)=>{
+    let pool=rows;
+    let position=pool.findIndex(p=>p.id===row.id);
+    if(position<0){
+      pool=ordered;
+      position=pool.findIndex(p=>p.id===row.id);
+      if(position<0) return;
+      setQuery(''); setFilter('all');
+    }
+    setPage(Math.floor(position/size));
+    setSelection({parcel:pool[position]});
+  },[rows,ordered]);
+  useLayoutEffect(()=>{
+    if(selection){
+      panel.current?.focus({preventScroll:true});
+      panel.current?.scrollIntoView({block:'start'});
+    }
+  },[selection]);
+  function restart(){setPage(0);setSelection(undefined)}
+  function reset(){restart();setQuery('');setFilter('all');setSort('address')}
+  function move(next:number){
+    setSelection(undefined);setPage(next);
+    requestAnimationFrame(()=>{start.current?.focus();start.current?.scrollIntoView()});
+  }
+  function compare(p:Parcel){
+    const added=saved.includes(p);
+    return <button className={s.add} aria-label={`${added?'Remove':'Compare'} ${p.address||p.id}`} aria-pressed={added}
+      disabled={!added && saved.length>=3} onClick={()=>setSaved(added?saved.filter(x=>x!==p):[...saved,p])}>
+      {added?'✓ Added':'+ Compare'}</button>;
+  }
+  const paging=<div className={s.paging}>
+    <button disabled={!page} onClick={()=>move(page-1)}>Previous</button>
+    Page {page+1} of {Math.ceil(rows.length/size)}
+    <button disabled={(page+1)*size>=rows.length} onClick={()=>move(page+1)}>Next</button>
+  </div>;
+  return <section aria-label="Parcel explorer">
+    <div className={s.controls}>
+      <label htmlFor="parcel-search">Address or parcel ID
+        <input id="parcel-search" type="search" autoComplete="off" spellCheck={false} value={query}
+          placeholder="Street, number or map-lot ID" onChange={e=>{restart();setQuery(e.target.value)}}/>
+      </label>
+      <label>Records<select value={filter} onChange={e=>{restart();setFilter(e.target.value)}}>
+        <option value="all">All records</option><option value="qualified">Qualified sale</option>
+        <option value="assessed">Has assessment</option><option value="missing">No assessment</option>
+        <option value="address">No address</option><option value="transfers">No transfers</option>
+      </select></label>
+      <label>Sort by<select value={sort} onChange={e=>{restart();setSort(e.target.value)}}>
+        <option value="address">Address</option><option value="id">Parcel ID</option>
+        <option value="recent">Newest Q sale</option><option value="price">Highest last Q sale</option>
+        <option value="assessment">Highest assessment</option>
+      </select></label>
+      <button onClick={reset}>Reset</button>
     </div>
-    <p role="status" className="mb-3 text-sm">{rows.length ? `${rows.length.toLocaleString('en-US')} results · Select a dot or a record. Locations are approximate, not boundaries.` : 'No matches. Try a street name or parcel ID.'}</p>
-    {rows.length>0 && <div className="grid md:grid-cols-2 gap-5 items-start">
-      <div className="md:col-start-2 md:row-start-1">
-        <ParcelMap rows={rows} selected={selected} choose={choose}/>
-        <div ref={panel} tabIndex={-1} className="scroll-mt-24 mt-3 rounded-xl bg-teal-50 p-4">
-          {selected ? <article>
-            <h2 className="font-serif text-xl font-bold">{selected.address || 'Address unavailable'}</h2>
-            <p className="text-sm">{selected.id} · Address: {selected.source}</p>
-            <p className="my-3 font-semibold">{selected.assessment===null?'Assessment missing':`Historical assessment: ${money(selected.assessment)} · tax year unknown`}</p>
-            <h3 className="font-semibold">Recorded transfers</h3>
-            {!selected.history.length && <p>No transfers in this archive.</p>}
-            {selected.history.map(e=><p className="border-t py-2 text-sm" key={e.day+':'+e.amount}>{e.day} · {money(e.amount)} · {e.flag==='Q'?'Qualified sale':e.flag==='U'?'Unqualified transfer':'Conflicting qualification'}</p>)}
-          </article> : 'Select a parcel to see assessments and transfers.'}
-        </div>
-      </div>
-      <div className="md:col-start-1 md:row-start-1">
-        <div className="flex justify-between items-center text-sm">
-          <button className="py-3 text-teal-800 disabled:opacity-40" disabled={!page} onClick={()=>setPage(page-1)}>Previous</button>
-          <span>Page {page+1} of {Math.ceil(rows.length/size)}</span>
-          <button className="py-3 text-teal-800 disabled:opacity-40" disabled={(page+1)*size>=rows.length} onClick={()=>setPage(page+1)}>Next</button>
-        </div>
-        {rows.slice(page*size,(page+1)*size).map(r=><button key={r.id} aria-pressed={selected===r} onClick={()=>choose(r)} className="block w-full text-left border-t p-3 hover:bg-stone-100 aria-pressed:bg-teal-100">
-          <strong>{r.address || 'Address unavailable'}</strong>
-          <span className="block text-sm text-stone-600">{r.id} · {r.assessment===null?'Assessment missing':'Historical assessment'}</span>
-        </button>)}
-      </div>
-    </div>}
+    {saved.length>0 && <aside className={s.tray}>
+      <div className={s.bar}><strong>Compare · {saved.length} of 3</strong><button onClick={()=>setSaved([])}>Clear all</button></div>
+      <div className={s.scroll} tabIndex={0}><table aria-label="Parcel comparison"><thead><tr>{saved.map(p=><th key={p.id} scope="col">
+        <button aria-label={`Open ${p.id}`} onClick={()=>choose(p)}>{p.address||'Address unavailable'}<small>{p.id}</small></button>
+      </th>)}</tr></thead><tbody>
+        <tr>{saved.map(p=><td key={p.id}><small>Last qualified sale</small>{last(p)?money(last(p)!.amount):'None recorded'}<small>{last(p)?.day}</small></td>)}</tr>
+        <tr>{saved.map(p=><td key={p.id}><small>Historical assessment</small>{p.assessment===null?'Missing':money(p.assessment)}</td>)}</tr>
+        <tr>{saved.map(p=><td key={p.id}><button aria-label={`Remove ${p.id} from comparison`} onClick={()=>setSaved(saved.filter(x=>x!==p))}>Remove</button></td>)}</tr>
+      </tbody></table></div>
+      <small>Tax year unknown. Only qualified (Q) sales above $0 are shown.</small>
+    </aside>}
+    <div className={s.bar} ref={start} tabIndex={-1}>
+      <strong role="status">{rows.length?`${rows.length.toLocaleString('en-US')} results`:'No matches'}</strong>
+      <div className={s.toggle}><button aria-pressed={!map} onClick={()=>setMap(false)}>List</button><button aria-pressed={map} onClick={()=>setMap(true)}>Map</button></div>
+    </div>
+    {!rows.length ? <p>Try a street name or parcel ID, or reset the filters.</p> : <>
+      {map && <div className={s.map}>
+        <p>Select a dot. Locations are approximate, not boundaries. OpenStreetMap receives your IP address and requests for tiles in the viewed area, not your search text.</p>
+        <ParcelMap rows={rows} selected={selection?.parcel} selectionEvent={selection} choose={choose}/>
+      </div>}
+      {selected && <div className={s.panel} ref={panel} aria-label="Selected parcel" role="region" tabIndex={-1}>
+        <div className={s.bar}>{compare(selected)}<button onClick={()=>move(page)}>Close record ×</button></div>
+        <ParcelDetails parcel={selected} choose={choose}/>
+      </div>}
+      {!map && <>
+        <p className={s.note}>Open a record or compare up to three. Q sales are qualified sales above $0.</p>
+        {paging}
+        <div className={s.list}>{rows.slice(page*size,(page+1)*size).map(p=><div key={p.id} data-parcel={p.id} className={s.row}>
+          <button className={s.open} aria-current={selected===p} onClick={()=>choose(p)}>
+            <span><strong>{p.address||'Address unavailable'}</strong><small>{p.id}</small></span>
+            <span><small>Last Q sale</small>{last(p)?money(last(p)!.amount):'None recorded'}</span>
+            <span><small>Historical assessment</small>{p.assessment===null?'Missing':money(p.assessment)}</span>
+          </button>{compare(p)}
+        </div>)}</div>
+        {rows.length>size && paging}
+      </>}
+    </>}
   </section>;
 }
