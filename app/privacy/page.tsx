@@ -181,7 +181,7 @@ export default function PrivacyPage() {
             New Hampshire are public, we do{" "}
             <strong>not</strong> publish or store property owners&apos; names
             anywhere on this site. We publish the assessment value, the
-            recorded sale prices, the address, and a map pin. That is what
+            recorded sale prices, the address, parcel ID, public land and building details, and an approximate map pin. That is what
             residents need, and it avoids carrying personal data we have no
             reason to hold.
           </p>
