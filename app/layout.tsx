@@ -16,6 +16,9 @@ import { getActiveSnowNotice } from "@/lib/snow";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  manifest: '/resident.webmanifest',
+  icons: {apple:'/resident-192.png'},
+  appleWebApp: {capable:true,title:'My Pembroke'},
   metadataBase: new URL("https://pembroke.goodbotai.tech"),
   title: "Pembroke, NH — town brief",
   description:

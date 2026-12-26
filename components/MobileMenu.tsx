@@ -27,6 +27,10 @@ const GROUPS: NavGroup[] = [
     label: "Read the town",
     items: [
       { href: "/decisions", label: "How the town decides" },
+      { href: "/properties", label: "Property directory" },
+      { href: "/money", label: "Taxes & spending" },
+      { href: "/development", label: "Local development" },
+      { href: "/alerts", label: "Neighborhood alerts" },
       { href: "/property-values", label: "Home sale values" },
       { href: "/taxes/history", label: "Tax rate history" },
       { href: "/taxes", label: "Taxes" },

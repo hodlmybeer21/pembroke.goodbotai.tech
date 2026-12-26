@@ -6,6 +6,10 @@ const BASE = "https://pembroke.goodbotai.tech";
 
 const PAGES: Array<{ path: string; freq: "hourly" | "daily" | "weekly" | "monthly"; priority: number }> = [
   { path: "/", freq: "hourly", priority: 1 },
+  { path: "/properties", freq: "weekly", priority: 0.9 },
+  { path: "/money", freq: "weekly", priority: 0.9 },
+  { path: "/development", freq: "weekly", priority: 0.9 },
+  { path: "/alerts", freq: "daily", priority: 0.7 },
   { path: "/decisions", freq: "daily", priority: 0.9 },
   { path: "/property-values", freq: "daily", priority: 0.9 },
   { path: "/taxes/history", freq: "monthly", priority: 0.8 },

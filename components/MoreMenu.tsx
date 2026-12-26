@@ -14,6 +14,10 @@ const GROUPS: Array<{ title: string; items: Array<{ href: string; label: string 
   {
     title: "Your house",
     items: [
+      { href: "/properties", label: "Property directory" },
+      { href: "/money", label: "Taxes & spending" },
+      { href: "/development", label: "Local development" },
+      { href: "/alerts", label: "Neighborhood alerts" },
       { href: "/property-values", label: "Home sale values" },
       { href: "/taxes/history", label: "Tax rate history" },
       { href: "/trash", label: "Trash day lookup" },
@@ -77,7 +81,7 @@ export function MoreMenu() {
         More ▾
       </button>
       {open && (
-        <div className="absolute right-0 mt-3 w-64 rounded-lg border border-stone-200 bg-white p-3 shadow-xl z-50">
+        <div className="absolute right-0 mt-3 w-64 max-h-[75dvh] overflow-y-auto rounded-lg border border-stone-200 bg-white p-3 shadow-xl z-50">
           {GROUPS.map((g) => (
             <div key={g.title} className="mb-3 last:mb-0">
               <div className="px-2 pb-1 text-[10px] uppercase tracking-widest text-stone-500">

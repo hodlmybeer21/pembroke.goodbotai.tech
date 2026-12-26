@@ -1,6 +1,7 @@
 'use client';
 import dynamic from 'next/dynamic';
-import {useState,useMemo,useCallback,useRef,useLayoutEffect} from 'react';
+import {useState,useMemo,useCallback,useRef,useLayoutEffect,useEffect} from 'react';
+import {readSaved,writeSaved} from './saved-properties';
 import records from '@/data/parcels.json';
 import {ParcelDetails} from './ParcelDetails';
 import s from './Atlas.module.css';
@@ -8,6 +9,7 @@ import s from './Atlas.module.css';
 export type Parcel = {id:string; address:string; landUse:string|null; source:string; lat:number; lon:number;
   assessment:number|null; history:{day:string; amount:number; flag:string}[]};
 const parcels: Parcel[] = records;
+const byId=new Map(parcels.map(p=>[p.id,p]));
 const ParcelMap = dynamic(()=>import('./Map'),{ssr:false,loading:()=> <div className="h-72">Loading map…</div>});
 const money = (n:number)=>'$'+n.toLocaleString('en-US');
 const size = 12;
@@ -50,6 +52,25 @@ export default function Directory(){
   const [saved,setSaved]=useState<Parcel[]>([]);
   const [selection,setSelection]=useState<{parcel:Parcel}>();
   const selected=selection?.parcel;
+  const [ids,setIds]=useState<string[]|null>([]);
+  const [failed,setFailed]=useState(false);
+  useEffect(()=>{
+    function refresh(){setIds(readSaved());setFailed(false)}
+    refresh();
+    window.addEventListener('storage',refresh);
+    return ()=>window.removeEventListener('storage',refresh);
+  },[]);
+  function updateSaved(next:string[]){
+    const ok=writeSaved(()=>window.localStorage,next);
+    setFailed(!ok);
+    if(ok) setIds(next);
+  }
+  function toggleSaved(id:string){
+    if(ids) updateSaved(ids.includes(id)?ids.filter(value=>value!==id):[id,...ids]);
+  }
+  const isSaved=!!selected && ids?.includes(selected.id);
+  const saveError=failed?'Change not saved. Check browser storage permissions and available space.':
+    ids===null?'Cannot read saved properties. Check browser permissions or clear the saved list.':'';
   const panel=useRef<HTMLDivElement>(null);
   const start=useRef<HTMLDivElement>(null);
   const ordered=useMemo(()=>[...parcels].sort((a,b)=>{
@@ -111,6 +132,38 @@ export default function Directory(){
     <button disabled={(page+1)*size>=rows.length} onClick={()=>move(page+1)}>Next</button>
   </div>;
   return <section aria-label="Parcel explorer">
+    <nav aria-label="Related town information" className={`${s.bar} ${s.note}`}>
+      <a className="py-3 underline underline-offset-4" href="/money">Town money →</a>
+      <a className="py-3 underline underline-offset-4" href="/development">Development →</a>
+    </nav>
+    <details className={s.list}>
+      <summary className="cursor-pointer px-4 py-3 font-semibold text-[#0c6058]">
+        Saved properties · {ids?.length??'Unavailable'}
+      </summary>
+      <div className="px-4 pb-3">
+        <p className={s.note}>Open a record and choose Save property to keep its ID in this browser only. Anyone using this browser can see your list.</p>
+        {!!ids?.length && <>
+          <p className={s.note}>Opening a property outside your results clears the search and record filter.</p>
+          <ul className="mt-2 max-h-72 divide-y overflow-auto">
+            {ids.map(id=>{
+              const record=byId.get(id);
+              return <li key={id} className={s.bar}>
+                <button className="min-w-0 flex-1 text-left [overflow-wrap:anywhere]" disabled={!record}
+                  aria-current={selected?.id===id} onClick={()=>record && choose(record)}>
+                  {record?(record.address||'No verified address'):'Record unavailable'}
+                  <small className="block font-normal">{id}</small>
+                </button>
+                <button aria-label={`Remove ${id} from saved properties`} onClick={()=>toggleSaved(id)}>Remove</button>
+              </li>;
+            })}
+          </ul>
+        </>}
+        {ids?.length!==0 && <button className={s.add} onClick={()=>{
+          if(window.confirm('Clear all saved properties from this browser?')) updateSaved([]);
+        }}>Clear all saved</button>}
+        {saveError && <p role="alert">{saveError}</p>}
+      </div>
+    </details>
     <div className={s.controls}>
       <label htmlFor="parcel-search">Address or parcel ID
         <input id="parcel-search" type="search" autoComplete="off" spellCheck={false} value={query}
@@ -151,6 +204,12 @@ export default function Directory(){
       </div>}
       {selected && <div className={s.panel} ref={panel} aria-label="Selected parcel" role="region" tabIndex={-1}>
         <div className={s.bar}>{compare(selected)}<button onClick={()=>move(page)}>Close record ×</button></div>
+        <div className={`${s.bar} ${s.note}`}>
+          <button className={s.add} disabled={ids===null} aria-pressed={!!isSaved}
+            onClick={()=>toggleSaved(selected.id)}>{isSaved?'✓ Remove from saved':'Save property'}</button>
+          <small>Optional · Save the parcel ID in this browser only.</small>
+        </div>
+        {saveError && <p role="alert">{saveError}</p>}
         <ParcelDetails parcel={selected} choose={choose}/>
       </div>}
       {!map && <>
