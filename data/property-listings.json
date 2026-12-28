@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T10:30:52.025229+00:00",
+ "generated_at": "2026-12-28T10:30:51.854815+00:00",
  "source": "Current active listings (Redfin / Movoto) matched to Town of Pembroke property records",
  "count": 2,
  "below_assessment_count": 0,
@@ -537,7 +537,7 @@
    "city": "Suncook",
    "state": "NH",
    "zip": "03275",
-   "list_price": 199900,
+   "list_price": 179900,
    "beds": null,
    "baths": null,
    "sqft": null,
