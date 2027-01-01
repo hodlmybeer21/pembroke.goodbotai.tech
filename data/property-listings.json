@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T11:21:01.091787+00:00",
+ "generated_at": "2027-01-01T10:31:02.563168+00:00",
  "source": "Current active listings (Redfin / Movoto) matched to Town of Pembroke property records",
  "count": 2,
  "below_assessment_count": 0,
@@ -67,8 +67,8 @@
    "match_miles": 0.083
   }
  ],
- "total_count": 36,
- "unmatched_count": 34,
+ "total_count": 35,
+ "unmatched_count": 33,
  "unmatched_listings": [
   {
    "address": "311 Academy Rd",
@@ -179,20 +179,6 @@
    "sqft": 2183,
    "property_type": "Condo",
    "source_url": "https://www.redfin.com/NH/Pembroke/429-Dawn-Ct-03275/unit-16/home/206232694",
-   "source": "redfin",
-   "no_assessment_reason": "condo_unit"
-  },
-  {
-   "address": "441 Blane Cir #12",
-   "city": "Pembroke",
-   "state": "NH",
-   "zip": "03275",
-   "list_price": 777000,
-   "beds": 3,
-   "baths": 2.0,
-   "sqft": 1857,
-   "property_type": "Single Family",
-   "source_url": "https://www.redfin.com/NH/Pembroke/441-Blane-Cir-03275/unit-12/home/194773625",
    "source": "redfin",
    "no_assessment_reason": "condo_unit"
   },
